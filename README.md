@@ -17,7 +17,7 @@ Running `project-blueprint` on a new or existing repository gives you:
    - **`docs/ARCHITECTURE.md`** — Executive architecture verdict + ADRs, C4 Container runtime topology diagram, a tailored 50+ line production directory tree, frontend state & backend schema ownership rules, copy-pasteable stack-native CI import-boundary configs, Docker/persistence strategy, a 10-task *"Where Does New Code Go?"* cheat sheet, and scale evolution triggers.
    - **`docs/BACKEND.md`** — Greenfield blueprint or **Severity-Ranked Security & Concurrency Audit Report** (`Critical / High / Medium / Low`), auth/session/token specification, Permission-Based RBAC + ABAC/ReBAC/RLS ownership policies, 4-layer double-entry & race-condition concurrency playbook, caching/rate-limiting/queue design, all 10 OWASP security pillars, resilient shutdown/backup operations, and mandatory pre-merge verification tests.
 2. **Automatic Cross-AI Governance (Zero Rule Drift)**
-   - **`AGENTS.md`** — Harness-style map (≤120 lines): where specs live, how to run/test, verify-before-done, and pointers—not a copy of the full blueprint.
+   - **`AGENTS.md`** — Harness-style map (≤120 lines) plus a **Liquid glass** appendix (iOS 26 / Expo + web recipes agents use when the user asks for frosted UI).
    - **`docs/progress.md`** — Handoff notes between agent sessions (done / next / blocked).
    - **`CLAUDE.md`** — Thin `@AGENTS.md` pointer for Claude Code so rules never duplicate or diverge.
    - **`.agents/rules/read-*.md`** — Modular Antigravity native `trigger: always_on` rules (one per active pillar).
@@ -83,7 +83,6 @@ Here is the exact body of standards, frameworks, and engineering practices encod
 - **Cinematic Motion & Benchmark Tooling:**
   - Curated motion stack (**GSAP + ScrollTrigger**, **Lenis**, **Three.js**, **Anime.js**) with real asset-loading intros and mandatory teardown/disposal discipline.
   - Structured UI benchmarking workflow integrating **Mobbin** (via Mobbin MCP), **Land-book**, **Siteinspire**, **Footer.design**, **SaaS Landing Page**, **Apple HIG**, and a categorized **Figma reference board**.
-
 ### 2. System Architecture & Governance (`references/architecture-spec.md`)
 
 - **Frontend Architecture Patterns Evaluated:**
@@ -139,6 +138,7 @@ project-blueprint/
     ├── architecture-spec.md          # Pillar 2: System Architecture & Governance
     ├── backend-spec.md               # Pillar 3: Backend Engineering, Concurrency & OWASP Security
     ├── harness-governance.md         # Stage 4: thin AGENTS.md, progress handoff, session rules
+    ├── motion-product-ui.md          # Optional Stage 1: SaaS / app chrome motion
     └── ai-product-primer.md          # Optional Stages 2–3: LLM/RAG/agents/evals (load only if in scope)
 ```
 
@@ -225,6 +225,10 @@ You don't have to run all three pillars at once. Any single pillar automatically
 - **Architecture only:** *"Run `project-blueprint` to design `docs/ARCHITECTURE.md` for this repo."*
 - **Backend only:** *"Run `project-blueprint` to design our auth, permissions, and concurrency spec in `docs/BACKEND.md`."*
 - **Governance sync:** *"Use `project-blueprint` to sync `AGENTS.md`, `CLAUDE.md`, `.agents/rules/`, and `.cursor/rules/` with our docs."*
+
+### Liquid glass without a full blueprint
+
+Copy the **Liquid glass** section from [`AGENTS.md`](./AGENTS.md) (or `references/harness-governance.md`) into your app’s root `AGENTS.md`. Agents read that file before coding — no extra skill workflow required.
 
 ### 4. Day-2 Ongoing Development
 

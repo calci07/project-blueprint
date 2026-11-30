@@ -45,7 +45,7 @@ Where the three verbatim reference specs differ on paths, IDE rule files, or cha
 | **Deliverable Output Mode** | After the user approves each stage's options, **write the finalized spec directly to disk** (`docs/design.md`, `docs/ARCHITECTURE.md`, `docs/BACKEND.md`) and reply with a concise summary and clickable file link. Do **not** dump giant 4-backtick copy-paste blocks into chat unless the user explicitly asks for raw Markdown in chat. |
 | **Shared Folder Map Alignment** | Marketing/editorial sections (`src/sections/` or `apps/web/src/sections/`) and shared design tokens (`src/shared/tokens/` or `packages/ui/tokens/`) in `docs/design.md` MUST match the production directory tree in `docs/ARCHITECTURE.md` (`src/features/` for app workflows, `src/shared/ui/` for design system primitives). Whenever Stage 2 adapts paths for a framework or monorepo, update `docs/design.md`'s folder map in the same turn. |
 | **Shared Runtime Quality Gates** | Write the **full** memory / race / pool checklist once in `docs/design.md` (required by `design-spec.md`). In `AGENTS.md`, only a **short summary + pointer** to that section—never duplicate the full three-category list. |
-| **`AGENTS.md` shape (map, not manual)** | Target **≤120 lines**. Pointers and run/test commands only; pillar rules stay in `docs/design.md`, `docs/ARCHITECTURE.md`, and `docs/BACKEND.md`. Follow [references/harness-governance.md](./references/harness-governance.md) at Stage 4. |
+| **`AGENTS.md` shape (map, not manual)** | Target **≤120 lines** for map sections. Always append the **Liquid glass** cookbook from [references/harness-governance.md](./references/harness-governance.md). Pillar rules stay in `docs/design.md`, `docs/ARCHITECTURE.md`, and `docs/BACKEND.md`. Follow harness-governance at Stage 4. |
 | **Multi-session handoff** | Create or update `docs/progress.md` at Stage 4. Agents read it at session start and update **Done / Next / Blocked** when ending substantive work. |
 | **Cross-AI Governance Files** | Never emit Cursor-only rules. Generate harness-style root `AGENTS.md`, thin `CLAUDE.md`, pillar `read-*` rules, plus **`session-harness`** rules in `.agents/rules/` and `.cursor/rules/`, only for pillars that exist in the workspace. |
 | **Default Full-Run Order** | Run full 3-pillar setups in this order: **1. Frontend Design → 2. System Architecture → 3. Backend & Security → 4. Cross-AI Governance** (unless the user explicitly requests a different order). |
@@ -138,7 +138,7 @@ Before asking questions or proposing designs, inspect the current workspace:
 
 ### 1. Unified `AGENTS.md` (Root — Map, Not Manual)
 
-Create or surgically update root `AGENTS.md` using the template in `harness-governance.md`. **Target ≤120 lines.** Preserve pre-existing custom sections.
+Create or surgically update root `AGENTS.md` using the template in `harness-governance.md`. **Map sections ≤120 lines;** always append the **Liquid glass** block from harness-governance. Preserve pre-existing custom sections.
 
 **Do**
 

@@ -112,6 +112,7 @@ We do not have a palette yet. Propose 2 or 3 palettes from the theme in the Proj
 - Use translucent materials, backdrop blur, and vibrancy purposefully to separate floating chrome (headers, toolbars, sheets, overlays) from scrolling content while preserving spatial context.
 - Keep foreground text and icons razor-sharp over any moving or photographic background.
 - Always provide opaque, high-contrast fallbacks when the user enables Reduce Transparency (`prefers-reduced-transparency`) or Increased Contrast (`prefers-contrast: more`).
+- When the user asks for **liquid glass**, **iOS 26 glass**, or **`expo-glass-effect`**, follow the **Liquid glass** section in root `AGENTS.md` (appended at blueprint Stage 4). Do not improvise tint values or stability rules.
 
 ## Typography, text views, and UX writing
 
