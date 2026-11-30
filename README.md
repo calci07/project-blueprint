@@ -10,7 +10,7 @@ Turn any AI coding assistant into a coordinated **Product Designer**, **Software
 
 [![Skill](https://img.shields.io/badge/Type-Agent%20Skill-6366f1?style=for-the-badge)](SKILL.md)
 [![Pillars](https://img.shields.io/badge/Pillars-3-0ea5e9?style=for-the-badge)](#what-you-get)
-[![Agents](https://img.shields.io/badge/Works%20with-Cursor%20%7C%20Claude%20%7C%20Codex%20%7C%20Antigravity%20%7C%20Copilot-22c55e?style=for-the-badge)](#installation)
+[![Agents](https://img.shields.io/badge/Works%20with-Cursor%20%7C%20Claude%20%7C%20Codex%20%7C%20Antigravity%20%7C%20Copilot-22c55e?style=for-the-badge)](#install-cli)
 
 <br>
 
@@ -46,47 +46,127 @@ AI agents **guess** brand, folder layout, auth, and security. Each chat starts f
 
 ---
 
+## Install (CLI)
+
+Pick **one** command for your OS. You need [Git](https://git-scm.com/downloads) installed.
+
+### Windows (PowerShell)
+
+```powershell
+# Interactive (recommended) — clone repo first, then:
+git clone https://github.com/calci07/project-blueprint.git
+cd project-blueprint
+.\scripts\install.ps1
+
+# Or non-interactive:
+.\scripts\install.ps1 -Target Cursor -Scope Global
+
+# Install into the app you are building (current folder):
+cd C:\path\to\your-app
+git clone https://github.com/calci07/project-blueprint.git $env:TEMP\project-blueprint
+& "$env:TEMP\project-blueprint\scripts\install.ps1" -Target Workspace -Scope Project -ProjectDir (Get-Location).Path
+```
+
+| Target | Where it lands |
+| --- | --- |
+| `Antigravity` | `%USERPROFILE%\.gemini\config\skills\project-blueprint` |
+| `Claude` | `%USERPROFILE%\.claude\skills\project-blueprint` |
+| `Cursor` | `%USERPROFILE%\.cursor\skills\project-blueprint` |
+| `Codex` | `%USERPROFILE%\.codex\skills\project-blueprint` |
+| `Workspace` | `.\.agents\skills\project-blueprint` (this repo) |
+| `AllGlobal` | All four global folders above |
+
+### macOS / Linux / WSL (Terminal)
+
+```bash
+# Interactive (recommended)
+git clone https://github.com/calci07/project-blueprint.git
+cd project-blueprint
+chmod +x scripts/install.sh
+./scripts/install.sh
+
+# Non-interactive examples
+./scripts/install.sh --target cursor --scope global
+./scripts/install.sh --target workspace --scope project --project-dir /path/to/your-app
+
+# One-liner (runs installer from GitHub; read scripts/install.sh first if you prefer)
+curl -fsSL https://raw.githubusercontent.com/calci07/project-blueprint/main/scripts/install.sh | sh -s -- --target cursor --scope global
+```
+
+### Windows one-liner (PowerShell 7+)
+
+```powershell
+git clone --depth 1 https://github.com/calci07/project-blueprint.git $env:TEMP\project-blueprint
+& "$env:TEMP\project-blueprint\scripts\install.ps1" -Target Cursor -Scope Global
+```
+
+*(On Windows PowerShell 5.1, use the interactive clone + `.\scripts\install.ps1` flow above.)*
+
+| Target | Where it lands |
+| --- | --- |
+| `antigravity` | `~/.gemini/config/skills/project-blueprint` |
+| `claude` | `~/.claude/skills/project-blueprint` |
+| `cursor` | `~/.cursor/skills/project-blueprint` |
+| `codex` | `~/.codex/skills/project-blueprint` |
+| `workspace` | `./.agents/skills/project-blueprint` |
+| `all-global` | All global folders above |
+
+**Update later:** `cd` into the installed folder and run `git pull`, or re-run the installer (it pulls if the folder already exists).
+
+**Manual clone** (same result, no script): see [Manual install](#manual-install) below.
+
+---
+
 ## How it works (system view)
 
 Same idea as a load-balanced app: **one entry point**, **stateless stage workers**, **shared stores** everyone reads and writes.
 
+Diagrams use **vertical layout** and **default GitHub colors** so labels stay readable and wide charts do not trigger as much overlap from the Mermaid toolbar.
+
+### Entry → stages → governance
+
 ```mermaid
-flowchart LR
-    U(["👤 You<br/><i>prompt + approvals</i>"])
-    LB["⚡ Phase 0 + SKILL.md<br/><i>inspect • route • ask</i>"]
-
-    S1["Stage 1<br/>Frontend design<br/><i>stateless</i>"]
-    S2["Stage 2<br/>Architecture<br/><i>stateless</i>"]
-    S3["Stage 3<br/>Backend & security<br/><i>stateless</i>"]
-    S4["Stage 4<br/>Governance<br/><i>stateless</i>"]
-
-    REF[("📚 references/<br/><i>expert rulebooks</i><br/>design • arch • backend")]
-    DOCS[("💾 docs/<br/><i>your locked specs</i><br/>design • ARCHITECTURE • BACKEND")]
-    GOV[("🔒 AGENTS.md + rules<br/><i>every AI session</i>")]
+%%{init: {'theme': 'default', 'themeVariables': {'fontSize': '18px', 'fontFamily': 'trebuchet ms'}, 'flowchart': {'nodeSpacing': 28, 'rankSpacing': 40}}%%
+flowchart TB
+    U["YOU — prompt and approvals"]
+    LB["PHASE 0 + SKILL.md — inspect, route, ask"]
+    S1["STAGE 1 — Frontend design"]
+    S2["STAGE 2 — Architecture"]
+    S3["STAGE 3 — Backend and security"]
+    S4["STAGE 4 — Governance rules"]
+    G["AGENTS.md + Cursor / Antigravity rules"]
 
     U --> LB
     LB --> S1
-    LB --> S2
-    LB --> S3
-
-    S1 --> REF
-    S2 --> REF
-    S3 --> REF
-
-    S1 --> DOCS
-    S2 --> DOCS
-    S3 --> DOCS
-
     S1 --> S2
     S2 --> S3
     S3 --> S4
-    S4 --> GOV
-    DOCS --> GOV
+    S4 --> G
+```
 
-    style LB fill:#f97316,stroke:#c2410c,color:#fff
-    style REF fill:#e2e8f0,stroke:#94a3b8
-    style DOCS fill:#e2e8f0,stroke:#94a3b8
-    style GOV fill:#e2e8f0,stroke:#94a3b8
+<br>
+
+### Shared stores (every stage reads the same references, writes your docs)
+
+```mermaid
+%%{init: {'theme': 'default', 'themeVariables': {'fontSize': '18px'}, 'flowchart': {'nodeSpacing': 24, 'rankSpacing': 36}}%%
+flowchart TB
+    subgraph STAGES["Stateless stages"]
+        direction TB
+        A["Stage 1 Design"]
+        B["Stage 2 Architecture"]
+        C["Stage 3 Backend"]
+    end
+
+    REF[("references/ — expert rulebooks")]
+    DOC[("docs/ — your locked specs")]
+
+    A --> REF
+    B --> REF
+    C --> REF
+    A --> DOC
+    B --> DOC
+    C --> DOC
 ```
 
 | Piece | Role |
@@ -103,28 +183,25 @@ flowchart LR
 ## Step by step (full 3-pillar run)
 
 ```mermaid
-flowchart TD
-    P0["<b>Phase 0</b><br/>Scan repo • read existing docs<br/>Greenfield or Audit? • ask missing context"]
-    S1["<b>Stage 1</b><br/>Palettes • typography • section map"]
-    G1{{"You approve?"}}
-    D1["Write <code>docs/design.md</code>"]
-    S2["<b>Stage 2</b><br/>Repo • API • runtime • C4"]
-    G2{{"You approve?"}}
-    D2["Write <code>docs/ARCHITECTURE.md</code><br/>Sync paths with design"]
-    S3["<b>Stage 3</b><br/>Auth • DB • OWASP • queues"]
-    G3{{"You approve?"}}
-    D3["Write <code>docs/BACKEND.md</code>"]
-    S4["<b>Stage 4</b><br/><code>AGENTS.md</code> • progress • rules"]
-    DONE(["Day-2 coding stays aligned"])
+%%{init: {'theme': 'default', 'themeVariables': {'fontSize': '18px'}, 'flowchart': {'nodeSpacing': 30, 'rankSpacing': 45}}%%
+flowchart TB
+    P0["PHASE 0 — Scan repo, read docs, ask missing context"]
+    S1["STAGE 1 — Palettes, typography, section map"]
+    G1["GATE — You approve choices"]
+    D1["WRITE docs/design.md"]
+    S2["STAGE 2 — Repo, API, runtime, C4"]
+    G2["GATE — You approve choices"]
+    D2["WRITE docs/ARCHITECTURE.md"]
+    S3["STAGE 3 — Auth, DB, OWASP, queues"]
+    G3["GATE — You approve choices"]
+    D3["WRITE docs/BACKEND.md"]
+    S4["STAGE 4 — AGENTS.md, progress.md, rules"]
+    DONE["DONE — Day-2 coding stays aligned"]
 
     P0 --> S1 --> G1 --> D1 --> S2 --> G2 --> D2 --> S3 --> G3 --> D3 --> S4 --> DONE
-
-    style P0 fill:#fef3c7,stroke:#d97706
-    style G1 fill:#fecaca,stroke:#dc2626
-    style G2 fill:#fecaca,stroke:#dc2626
-    style G3 fill:#fecaca,stroke:#dc2626
-    style DONE fill:#bbf7d0,stroke:#16a34a
 ```
+
+<br>
 
 ### Phase 0 — Always first
 
@@ -239,101 +316,88 @@ You **do not** need to re-invoke the skill for normal work. Always-on rules tell
 </div>
 
 ```mermaid
-mindmap
-  root((Project Blueprint))
-    Design pillar
-      Apple HIG
-      WCAG 2.2 AA
-      Conversion 3 jobs
-      Mobbin benchmarking
-    Architecture pillar
-      C4 containers
-      Monorepo boundaries
-      CI dep guards
-      Scale triggers
-    Backend pillar
-      OWASP Top 10
-      RBAC + row ownership
-      Double-entry defense
-      Audit mode
-    Governance
-      AGENTS map
-      Multi-session progress
-      Cross-AI rules
+%%{init: {'theme': 'default', 'themeVariables': {'fontSize': '18px'}, 'flowchart': {'rankSpacing': 50}}%%
+flowchart TB
+    PB["PROJECT BLUEPRINT"]
+    D["Design — Apple HIG, WCAG, conversion"]
+    A["Architecture — C4, monorepo, CI boundaries"]
+    B["Backend — OWASP, RBAC, concurrency"]
+    V["Governance — AGENTS.md, progress, rules"]
+    PB --> D
+    PB --> A
+    PB --> B
+    PB --> V
 ```
+
+<br>
 
 ---
 
 ## Data flow (what touches what)
 
 ```mermaid
+%%{init: {'theme': 'default', 'themeVariables': {'fontSize': '17px', 'actorFontSize': '17px', 'noteFontSize': '15px', 'messageFontSize': '16px'}, 'sequence': {'actorMargin': 80, 'messageMargin': 45}}%%
 sequenceDiagram
-    actor Dev as You
+    participant You
     participant Skill as SKILL.md
-    participant Ref as references/
-    participant Doc as docs/
-    participant Agent as Future AI sessions
+    participant Docs as docs/
 
-    Dev->>Skill: "Use project-blueprint..."
-    Skill->>Skill: Phase 0 inspect
-    Skill->>Dev: Clarifying questions
-    Dev->>Skill: Answers + approvals
-    Skill->>Ref: Load pillar spec (full file)
-    Skill->>Dev: Options + pros/cons
-    Dev->>Skill: Approved choices
-    Skill->>Doc: Write locked spec
-    Skill->>Agent: Install AGENTS.md + rules
-    Agent->>Doc: Read before every change
-    Agent->>Doc: Update when decisions change
+    You->>Skill: Use project-blueprint
+    Skill->>You: Questions then options
+    You->>Skill: Answers and approvals
+    Skill->>Docs: Write locked specs + rules
+    Note over You,Docs: Later sessions read docs/ before every edit
 ```
+
+<br>
 
 ---
 
-## Installation
+### Manual install
 
-Clone into your agent’s skills folder (global or per-repo).
+Use when you do not want the installer script.
 
-<table>
-<tr><th>Platform</th><th>Command</th></tr>
-<tr>
-<td><b>Antigravity</b> (global)</td>
-<td>
+<details>
+<summary><b>Windows — PowerShell</b></summary>
 
 ```powershell
-# Windows
-git clone https://github.com/calci07/project-blueprint.git "$HOME\.gemini\config\skills\project-blueprint"
+# Cursor (global)
+git clone https://github.com/calci07/project-blueprint.git "$env:USERPROFILE\.cursor\skills\project-blueprint"
+
+# Claude Code (global)
+git clone https://github.com/calci07/project-blueprint.git "$env:USERPROFILE\.claude\skills\project-blueprint"
+
+# Antigravity (global)
+New-Item -ItemType Directory -Force -Path "$env:USERPROFILE\.gemini\config\skills" | Out-Null
+git clone https://github.com/calci07/project-blueprint.git "$env:USERPROFILE\.gemini\config\skills\project-blueprint"
+
+# This repo only (from your app root)
+New-Item -ItemType Directory -Force -Path ".agents\skills" | Out-Null
+git clone https://github.com/calci07/project-blueprint.git ".agents\skills\project-blueprint"
 ```
 
-```bash
-# macOS / Linux
-git clone https://github.com/calci07/project-blueprint.git ~/.gemini/config/skills/project-blueprint
-```
+</details>
 
-</td>
-</tr>
-<tr>
-<td><b>Claude Code</b></td>
-<td>
+<details>
+<summary><b>macOS / Linux — Terminal</b></summary>
 
 ```bash
+# Cursor (global)
+git clone https://github.com/calci07/project-blueprint.git ~/.cursor/skills/project-blueprint
+
+# Claude Code (global)
 git clone https://github.com/calci07/project-blueprint.git ~/.claude/skills/project-blueprint
-```
 
-</td>
-</tr>
-<tr>
-<td><b>Cursor / Codex / workspace</b></td>
-<td>
+# Antigravity (global)
+mkdir -p ~/.gemini/config/skills
+git clone https://github.com/calci07/project-blueprint.git ~/.gemini/config/skills/project-blueprint
 
-```bash
+# This repo only (from your app root)
+mkdir -p .agents/skills
 git clone https://github.com/calci07/project-blueprint.git .agents/skills/project-blueprint
 ```
 
-</td>
-</tr>
-</table>
-
-**Update:** `cd` into the clone and run `git pull`.
+</details>
 
 ---
 
@@ -343,6 +407,9 @@ git clone https://github.com/calci07/project-blueprint.git .agents/skills/projec
 project-blueprint/
 ├── SKILL.md                 # Workflow, gates, reconciliation table
 ├── README.md                # You are here
+├── scripts/
+│   ├── install.ps1          # Windows installer
+│   └── install.sh           # macOS / Linux / WSL installer
 ├── AGENTS.md                # Liquid glass snippet (copied into apps at Stage 4)
 └── references/              # Full specs — loaded on demand (not summarized away)
     ├── design-spec.md
