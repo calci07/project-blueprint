@@ -1,261 +1,450 @@
-# Project Blueprint — Universal Multi-Pillar Agent Skill
+<div align="center">
 
-> **Turn any AI coding assistant into a Principal Product Designer, Principal Software Architect, and Principal Backend & Security Engineer—working from one reconciled, zero-conflict specification system.**
+# Project Blueprint
 
-`project-blueprint` is a reusable, interactive **Agent Skill** designed for **both new (Greenfield) projects and existing codebases (Audit & Upgrade)**. Instead of letting AI agents improvise inconsistent UI styles, fragile folder structures, or insecure APIs, this skill guides you through a structured, approval-gated workflow that produces production-grade specs and installs universal cross-AI governance rules so **every future session stays aligned**.
+**One skill. Three pillars. Zero drift.**
 
-Compatible with **Google Antigravity**, **Claude Code**, **OpenAI Codex**, **Cursor**, **GitHub Copilot**, **Windsurf**, and any agent supporting `SKILL.md` / `AGENTS.md`.
+Turn any AI coding assistant into a coordinated **Product Designer**, **Software Architect**, and **Backend & Security Engineer** — from a single approval-gated workflow.
 
----
+<br>
 
-## What You Can Achieve With This Skill
+[![Skill](https://img.shields.io/badge/Type-Agent%20Skill-6366f1?style=for-the-badge)](SKILL.md)
+[![Pillars](https://img.shields.io/badge/Pillars-3-0ea5e9?style=for-the-badge)](#what-you-get)
+[![Agents](https://img.shields.io/badge/Works%20with-Cursor%20%7C%20Claude%20%7C%20Codex%20%7C%20Antigravity%20%7C%20Copilot-22c55e?style=for-the-badge)](#installation)
 
-Running `project-blueprint` on a new or existing repository gives you:
+<br>
 
-1. **A Complete, Reconciled Spec Suite in `docs/`**
-   - **`docs/design.md`** — Locked brand & ideal-client positioning, WCAG 2.2 AA+ 60/30/10 semantic color tokens (with dark mode & reduced-transparency fallbacks), mobile-first typography scale, per-section visual hierarchy audits, Apple HIG interaction/accessibility gates, and motion/cleanup rules.
-   - **`docs/ARCHITECTURE.md`** — Executive architecture verdict + ADRs, C4 Container runtime topology diagram, a tailored 50+ line production directory tree, frontend state & backend schema ownership rules, copy-pasteable stack-native CI import-boundary configs, Docker/persistence strategy, a 10-task *"Where Does New Code Go?"* cheat sheet, and scale evolution triggers.
-   - **`docs/BACKEND.md`** — Greenfield blueprint or **Severity-Ranked Security & Concurrency Audit Report** (`Critical / High / Medium / Low`), auth/session/token specification, Permission-Based RBAC + ABAC/ReBAC/RLS ownership policies, 4-layer double-entry & race-condition concurrency playbook, caching/rate-limiting/queue design, all 10 OWASP security pillars, resilient shutdown/backup operations, and mandatory pre-merge verification tests.
-2. **Automatic Cross-AI Governance (Zero Rule Drift)**
-   - **`AGENTS.md`** — Harness-style map (≤120 lines) plus a **Liquid glass** appendix (iOS 26 / Expo + web recipes agents use when the user asks for frosted UI).
-   - **`docs/progress.md`** — Handoff notes between agent sessions (done / next / blocked).
-   - **`CLAUDE.md`** — Thin `@AGENTS.md` pointer for Claude Code so rules never duplicate or diverge.
-   - **`.agents/rules/read-*.md`** — Modular Antigravity native `trigger: always_on` rules (one per active pillar).
-   - **`.cursor/rules/read-*.mdc`** — Modular Cursor native `alwaysApply: true` rules (one per active pillar).
-3. **Zero-Guesswork, Approval-Gated Engineering**
-   - Always **inspects your workspace first** (detecting Greenfield vs. Existing/Audit mode and reading any existing docs).
-   - Asks grouped clarifying questions for missing context—never guesses your brand, ideal client, stack, local Docker vs. cloud runtime, or compliance requirements.
-   - Presents **2–3 concrete options with explicit Pros & Cons** at every stage and **waits for your explicit choice** before writing specs or touching code.
-4. **Full 3-Pillar Setup OR Single-Pillar Runs**
-   - Run the complete 3-pillar blueprint on a brand-new product, **or** invoke a single pillar (e.g., *"audit my backend"*, *"create `docs/design.md`"*, *"design `docs/ARCHITECTURE.md`"*). Single-pillar runs still cross-read existing companion docs so nothing ever contradicts.
+| | |
+|:---:|:---:|
+| **Greenfield** — plan a brand-new product | **Existing repo** — audit & align what you have |
+| **Full run** — all 3 pillars + governance | **Single pillar** — design, architecture, or backend only |
+
+</div>
 
 ---
 
-## Interactive Workflow Architecture
+## At a glance
+
+<table>
+<tr>
+<td width="50%" valign="top">
+
+### The problem
+
+AI agents **guess** brand, folder layout, auth, and security. Each chat starts fresh. Docs contradict each other.
+
+</td>
+<td width="50%" valign="top">
+
+### The fix
+
+**Project Blueprint** inspects your repo, asks what’s missing, shows **2–3 options with pros & cons**, waits for **your pick**, then writes locked specs to `docs/` and installs **cross-AI rules** so every future session stays aligned.
+
+</td>
+</tr>
+</table>
+
+---
+
+## How it works (system view)
+
+Same idea as a load-balanced app: **one entry point**, **stateless stage workers**, **shared stores** everyone reads and writes.
+
+```mermaid
+flowchart LR
+    U(["👤 You<br/><i>prompt + approvals</i>"])
+    LB["⚡ Phase 0 + SKILL.md<br/><i>inspect • route • ask</i>"]
+
+    S1["Stage 1<br/>Frontend design<br/><i>stateless</i>"]
+    S2["Stage 2<br/>Architecture<br/><i>stateless</i>"]
+    S3["Stage 3<br/>Backend & security<br/><i>stateless</i>"]
+    S4["Stage 4<br/>Governance<br/><i>stateless</i>"]
+
+    REF[("📚 references/<br/><i>expert rulebooks</i><br/>design • arch • backend")]
+    DOCS[("💾 docs/<br/><i>your locked specs</i><br/>design • ARCHITECTURE • BACKEND")]
+    GOV[("🔒 AGENTS.md + rules<br/><i>every AI session</i>")]
+
+    U --> LB
+    LB --> S1
+    LB --> S2
+    LB --> S3
+
+    S1 --> REF
+    S2 --> REF
+    S3 --> REF
+
+    S1 --> DOCS
+    S2 --> DOCS
+    S3 --> DOCS
+
+    S1 --> S2
+    S2 --> S3
+    S3 --> S4
+    S4 --> GOV
+    DOCS --> GOV
+
+    style LB fill:#f97316,stroke:#c2410c,color:#fff
+    style REF fill:#e2e8f0,stroke:#94a3b8
+    style DOCS fill:#e2e8f0,stroke:#94a3b8
+    style GOV fill:#e2e8f0,stroke:#94a3b8
+```
+
+| Piece | Role |
+| --- | --- |
+| **You** | Say what you want; answer grouped questions; **approve** each gate. |
+| **Phase 0 + `SKILL.md`** | Load balancer: scans the workspace, picks greenfield vs audit, routes full or single-pillar run. |
+| **Stages 1–4** | Stateless workers — each loads only the reference files it needs (progressive disclosure). |
+| **`references/`** | Shared session store — full verbatim specs (HIG, C4, OWASP, governance templates). |
+| **`docs/`** | Database — your project’s locked decisions, reconciled across pillars. |
+| **Governance** | Rules engine — `AGENTS.md`, `CLAUDE.md`, `.cursor/rules/`, `.agents/rules/` keep all agents on the same map. |
+
+---
+
+## Step by step (full 3-pillar run)
 
 ```mermaid
 flowchart TD
-    P0["Phase 0: Workspace Inspection & Scope Routing<br/>Detect Greenfield vs. Existing/Audit • Read existing docs • Ask missing context"]
-    S1["Stage 1: Frontend Design & Apple HIG<br/>Load references/design-spec.md<br/>Propose Palettes, Type & Section Map (Pros & Cons)"]
-    G1{"User Approval"}
-    D1["Write docs/design.md"]
-    S2["Stage 2: System Architecture<br/>Load references/architecture-spec.md<br/>Propose Repo, Frontend, Backend, API & Runtime (Pros & Cons)"]
-    G2{"User Approval"}
-    D2["Write docs/ARCHITECTURE.md<br/>Sync shared folder paths with docs/design.md"]
-    S3["Stage 3: Backend & Security<br/>Load references/backend-spec.md<br/>Greenfield Design OR Severity-Ranked Audit Report (Pros & Cons)"]
-    G3{"User Approval"}
-    D3["Write docs/BACKEND.md"]
-    S4["Stage 4: Harness governance<br/>AGENTS.md map, docs/progress.md,<br/>CLAUDE.md, read-* & session-harness rules"]
+    P0["<b>Phase 0</b><br/>Scan repo • read existing docs<br/>Greenfield or Audit? • ask missing context"]
+    S1["<b>Stage 1</b><br/>Palettes • typography • section map"]
+    G1{{"You approve?"}}
+    D1["Write <code>docs/design.md</code>"]
+    S2["<b>Stage 2</b><br/>Repo • API • runtime • C4"]
+    G2{{"You approve?"}}
+    D2["Write <code>docs/ARCHITECTURE.md</code><br/>Sync paths with design"]
+    S3["<b>Stage 3</b><br/>Auth • DB • OWASP • queues"]
+    G3{{"You approve?"}}
+    D3["Write <code>docs/BACKEND.md</code>"]
+    S4["<b>Stage 4</b><br/><code>AGENTS.md</code> • progress • rules"]
+    DONE(["Day-2 coding stays aligned"])
 
-    P0 --> S1
-    P0 -. "Single-pillar jump" .-> S2
-    P0 -. "Single-pillar jump" .-> S3
-    S1 --> G1 --> D1 --> S2
-    S2 --> G2 --> D2 --> S3
-    S3 --> G3 --> D3 --> S4
-    D1 -. "Single-pillar finish" .-> S4
-    D2 -. "Single-pillar finish" .-> S4
+    P0 --> S1 --> G1 --> D1 --> S2 --> G2 --> D2 --> S3 --> G3 --> D3 --> S4 --> DONE
+
+    style P0 fill:#fef3c7,stroke:#d97706
+    style G1 fill:#fecaca,stroke:#dc2626
+    style G2 fill:#fecaca,stroke:#dc2626
+    style G3 fill:#fecaca,stroke:#dc2626
+    style DONE fill:#bbf7d0,stroke:#16a34a
 ```
 
----
+### Phase 0 — Always first
 
-## Knowledge Base & Engineering Standards Built Into This Skill
+1. Detect **greenfield** vs **existing** codebase (manifests, folders, migrations, current docs).
+2. Read any existing `docs/design.md`, `docs/ARCHITECTURE.md`, `docs/BACKEND.md`, `AGENTS.md` **before** suggesting changes.
+3. Summarize findings in a few bullets.
+4. Ask **grouped questions** only for gaps: product goal, ideal client, stack, local Docker vs cloud, compliance, scale tier, AI surface (chat / RAG / agents).
+5. **Stop and wait** — no files until you answer.
 
-Because `project-blueprint` is an **Agent Skill** (not a fine-tuned model checkpoint), it works with *any* frontier LLM by grounding the agent in **three exhaustive, verbatim, domain-expert reference specifications** inside `references/`, loaded on demand through **progressive disclosure** so zero rules are summarized away and zero context tokens are wasted when a pillar isn't active.
+### Stage 1 — Frontend design & Apple HIG → `docs/design.md`
 
-Here is the exact body of standards, frameworks, and engineering practices encoded across the three pillars:
+1. Load [`references/design-spec.md`](references/design-spec.md) (and [`motion-product-ui.md`](references/motion-product-ui.md) if the product has app chrome).
+2. Propose **2–3 color palettes** (60/30/10, WCAG, dark mode) with **pros & cons**.
+3. Propose **2–3 typography pairings** with **pros & cons**.
+4. Propose section & folder map aligned with architecture when it exists.
+5. **Wait for your choices** → write full `docs/design.md` to disk (not a giant chat dump).
 
-### 1. Frontend Design, Conversion & Apple HIG (`references/design-spec.md`)
+### Stage 2 — System architecture → `docs/ARCHITECTURE.md`
 
-- **Apple Human Interface Guidelines (HIG):**
-  - Core principles: clarity, deference to content, purposeful depth, aesthetic integrity, direct manipulation, immediate feedback, restrained branding, and scalable silhouette app icons (16px–1024px, light/dark/tinted variants).
-  - Visual systems: semantic color tokens, dark-mode surface elevation & hairline borders, translucent materials & vibrancy with `prefers-reduced-transparency` and `prefers-contrast: more` fallbacks, Display P3 with sRGB fallbacks.
-  - Typography & UX writing: disciplined 2–3 typeface ceiling, mobile (iPhone SE 320px) vs. desktop scale, Dynamic Type / 200% text reflow, 45–75ch reading measure, `tabular-nums`, outcome-based button labels, plain-language error recovery, and inclusive copy.
-  - Platform craft: SF Symbols optical alignment, CLS-free high-DPI AVIF/WebP media views, accessible video/audio playback, colorblind-safe data visualization, safe areas (`env(safe-area-inset-*)`), multitasking/full-screen, RTL CSS logical properties (`margin-inline-start`), `@media print`, and multi-modal input parity (touch, pointer, keyboard shortcuts, gaze/assistive tracking, drag-and-drop).
-  - **12 Core Product Patterns:** Onboarding, forms/data entry, modality, undo/redo, search, account management (passkeys/SSO/Sign in with Apple), contextual notifications, settings, contextual help, collaboration/sharing, file auto-save/export, and ethical ratings prompts.
-  - **10 Specialized Platform Modules (applied only when in scope):** Immersive 3D/XR, games/gamification, live-viewing, workouts/active sessions, Apple Pay/express checkout, Wallet passes, App Clips, NFC/Nearby Interactions, ID Verifier, and ResearchKit/surveys.
-- **Conversion & Visual Hierarchy Science:**
-  - Grounded in **Nielsen Norman Group's F-shaped reading research**—actively breaking passive F-scans with deliberate visual hierarchy.
-  - Enforces the **3 Page Jobs** in strict priority order: *(1) Explain the product → (2) Build trust → (3) Help the person take action*.
-  - Enforces solid, high-contrast primary CTAs (banning low-conversion ghost buttons) and requires answering **3 Eye-Tracking Questions** for every section (*Where does the eye land first? What gets noticed second? What gets missed completely?*).
-- **WCAG 2.2 AA+ Accessibility:**
-  - Minimum 4.5:1 body text contrast, 3:1 large text and UI component contrast, never color-alone status signaling, 44×44px minimum touch targets, semantic landmarks, `:focus-visible`, and full `prefers-reduced-motion` parity.
-- **Cinematic Motion & Benchmark Tooling:**
-  - Curated motion stack (**GSAP + ScrollTrigger**, **Lenis**, **Three.js**, **Anime.js**) with real asset-loading intros and mandatory teardown/disposal discipline.
-  - Structured UI benchmarking workflow integrating **Mobbin** (via Mobbin MCP), **Land-book**, **Siteinspire**, **Footer.design**, **SaaS Landing Page**, **Apple HIG**, and a categorized **Figma reference board**.
-### 2. System Architecture & Governance (`references/architecture-spec.md`)
+1. Load [`references/architecture-spec.md`](references/architecture-spec.md); optional [`ai-product-primer.md`](references/ai-product-primer.md) / [`system-design-in-five-pages.md`](references/system-design-in-five-pages.md) when in scope.
+2. Read `docs/design.md`; ask any remaining architecture questionnaire items.
+3. Propose repo strategy, frontend/backend patterns, API contracts, runtime/Docker — **pros & cons**.
+4. **Wait for approval** → write `docs/ARCHITECTURE.md` (C4, production tree, import boundaries, cheat sheet).
+5. **Reconcile** folder paths in `docs/design.md` if the tree changed.
 
-- **Frontend Architecture Patterns Evaluated:**
-  - Modular / Feature-Based SPA, Feature-Sliced Design (FSD), Route-Colocated + Feature Hybrid (Next.js App Router / Remix / Nuxt / SvelteKit), Local-First / Sync Engines (ElectricSQL, Zero, PowerSync, RxDB, Replicache), Islands / Partial Hydration, Atomic Design (`shared/ui/`), Desktop/Mobile Shell Wrappers (Tauri / Electron / Capacitor / Expo), and Micro-Frontends trade-offs.
-- **Backend Architecture Patterns Evaluated:**
-  - Modular Monolith with Vertical Slices (production default), Hexagonal Architecture (Ports & Adapters), Tactical DDD + Clean/Onion, Event-Driven / CQRS + Transactional Outbox, Local/Embedded Containerized Backends (PostgreSQL volumes / SQLite WAL mode), plus situational thresholds for Layered, Serverless/Edge, and Microservices.
-- **Repository, Contracts & Toolchain Discipline:**
-  - Monorepo (**pnpm / Turborepo / Nx / Bazel**) vs. Polyrepo, single-source-of-truth API contracts (**OpenAPI**, **tRPC**, **GraphQL**, **Protobuf/gRPC**), C4 Container modeling, and modern bundler/RSC awareness (avoiding blind `index.ts` barrel files that break tree-shaking or `"use client"` / `"use server"` boundaries).
-- **Executable CI Boundary Enforcement & Operations:**
-  - Copy-pasteable import-boundary configs per language: TypeScript/JS (`eslint-plugin-boundaries`, `@nx/enforce-module-boundaries`, `dependency-cruiser`), Go (`internal/` + `golangci-lint` `depguard`), Python (`import-linter`), Java/C# (`ArchUnit` / `NetArchTest`).
-  - Multi-stage Dockerfiles, Compose dev/prod parity, named DB volumes, `service_healthy` startup checks, expand-and-contract migrations, RFC 9457 error envelopes, OpenTelemetry hooks, fail-fast `env` validation, and Testing Trophy/Pyramid topology.
+### Stage 3 — Backend & security → `docs/BACKEND.md`
 
-### 3. Backend Engineering, Concurrency & Security (`references/backend-spec.md`)
+1. Load [`references/backend-spec.md`](references/backend-spec.md).
+2. **Greenfield:** auth, RBAC/ABAC, DB concurrency, caching/queues — options with **pros & cons**.  
+   **Audit:** severity-ranked report (`Critical` → `Low`) with file paths, then upgrade options.
+3. **Wait for approval** → write `docs/BACKEND.md` (OWASP pillars, verification checklist).
 
-- **OWASP Top 10 & OWASP API Security Top 10 (All 10 Pillars Enforced):**
-  1. Strict boundary input validation & mass-assignment protection (Zod / Pydantic / Valibot / Go structs)
-  2. 100% parameterized queries (zero SQL/shell/template injection)
-  3. Broken Object & Function Level Authorization (BOLA/IDOR & BFLA) defense—default deny
-  4. Cryptography & password hygiene (**Argon2id**, constant-time comparisons, TLS, encryption at rest)
-  5. Web/API hardening (strict CORS allowlists, CSRF protection, CSP/HSTS/`nosniff`/Referrer-Policy)
-  6. File upload magic-byte/MIME validation & SSRF private-IP blocking
-  7. Fail-fast secrets & environment hygiene (zero secrets in code, Docker layers, or Git)
-  8. Safe **RFC 9457 Problem Details** error handling (zero stack traces, SQL leaks, or user enumeration)
-  9. Security audit trails & strict PII/secret log redaction
-  10. Non-root minimal Docker containers, pinned lockfiles, vulnerability scanning, and least-privilege DB roles
-- **Authentication & Defense-in-Depth Authorization:**
-  - Stateful cookie sessions (`HttpOnly`, `Secure`, `SameSite=Lax/Strict` in Redis/DB), Hybrid Short-Lived JWT + single-use rotating Refresh Tokens with reuse detection, OAuth2/OIDC/Passkeys (WebAuthn), and explicit ban on storing auth tokens in `localStorage`/`sessionStorage`.
-  - **Permission-Based RBAC** (roles as configurable DB permission buckets, never hardcoded `user.role === "admin"`) paired with **ABAC / ReBAC / Row-Level Ownership** (including PostgreSQL RLS).
-- **Database Integrity & Concurrency Primitives:**
-  - **4-Layer Defense Against Double Entries:** (1) UI Guard → (2) `Idempotency-Key` with payload hash & TTL → (3) DB `UNIQUE` / composite / partial unique indexes → (4) Atomic Upserts (`INSERT ... ON CONFLICT DO UPDATE`).
-  - **Race-Condition Elimination:** Atomic conditional SQL updates, Pessimistic Locking (`SELECT ... FOR UPDATE` / `FOR UPDATE SKIP LOCKED` with `lock_timeout` and deadlock-safe ordering), Optimistic Concurrency Control (`version` / ETag), explicit Transaction Isolation levels, and Transactional Outbox.
-- **Caching, Rate Limiting, Queues & Resilience:**
-  - Cache-Aside with TTL + jitter & explicit invalidation, per-IP/user/route Sliding-Window/Token-Bucket rate limiting, background job queues with exponential backoff + idempotent handlers + Dead-Letter Queues (DLQ), and a **Proportionality Check** (evaluating whether PostgreSQL `SKIP LOCKED` + bounded LRU avoids running an extra Redis container on lightweight/local Docker setups).
-  - Bounded connection pools, query/HTTP timeouts, ordered `SIGTERM` graceful shutdown, `/healthz` + `/readyz` endpoints, and concrete pre-merge security & concurrency stress-test checklists.
+### Stage 4 — Cross-AI governance
 
-### 4. Shared Runtime Hygiene Gate (Cross-Pillar)
-
-Every frontend and backend task must pass three shared operational checks (full list in `docs/design.md`; short summary in `AGENTS.md`):
-- **Memory Leaks:** Remove listeners/timers/observers; kill GSAP tweens/ScrollTriggers, destroy Lenis, cancel Anime.js, dispose Three.js geometries/materials/textures/renderers; close subscriptions/sockets on unmount.
-- **Race Conditions:** Ignore stale async responses; never update unmounted views; enforce a single completion path for loaders and asset gates.
-- **Connection Pools:** Bounded pool sizes, mandatory timeouts, guaranteed release on both success and failure, and graceful `SIGTERM` drain order.
+1. Load [`references/harness-governance.md`](references/harness-governance.md).
+2. Write map-style **`AGENTS.md`** (≤120 lines + Liquid glass cookbook).
+3. Create **`docs/progress.md`** for multi-session handoff.
+4. Thin **`CLAUDE.md`**, pillar **`read-*`** rules, **`session-harness`** rules for Cursor & Antigravity.
 
 ---
 
-## Repository Structure
+## Try it (copy-paste prompts)
+
+### Scenario A — New SaaS app (greenfield)
+
+Open your project in **Cursor**, **Claude Code**, or **Antigravity**, then say:
+
+> **Use the `project-blueprint` skill to plan this product from scratch.**
+
+**What your AI should do next (conversation, not code yet):**
+
+| Step | AI behavior | You do |
+| --- | --- | --- |
+| 1 | Lists what it found in the repo (empty / early files / stack hints). | Skim the summary. |
+| 2 | Asks about **what you’re building**, **who it’s for**, **primary action** (signup, buy, book), **brand feel**, **stack preference**, **deploy** (local Docker vs cloud), **compliance**. | Answer in one message — bullet replies are fine. |
+| 3 | **Stage 1:** Shows palette A/B/C and font pairings with pros & cons. | Reply e.g. *“Palette B + font pairing 2, proceed.”* |
+| 4 | Writes `docs/design.md`, asks to continue to architecture. | *“Yes.”* |
+| 5 | **Stage 2:** Monorepo vs polyrepo, Next.js pattern, API style, etc. | Pick one option. |
+| 6 | Writes `docs/ARCHITECTURE.md`, syncs design folder map. | Continue. |
+| 7 | **Stage 3:** Sessions vs JWT, Redis vs in-process cache, idempotency strategy. | Pick one option. |
+| 8 | Writes `docs/BACKEND.md` + governance files. | Start building features — agents read `docs/` automatically. |
+
+**Example product answers (fictional “FlowBoard”):**
 
 ```text
-project-blueprint/
-├── SKILL.md                          # Lean interactive workflow, reconciliation table & governance templates
-├── README.md                         # Documentation & usage guide
-└── references/                       # Full, verbatim reference specifications (loaded on demand)
-    ├── design-spec.md                # Pillar 1: Frontend Design, Conversion & Apple HIG
-    ├── architecture-spec.md          # Pillar 2: System Architecture & Governance
-    ├── backend-spec.md               # Pillar 3: Backend Engineering, Concurrency & OWASP Security
-    ├── harness-governance.md         # Stage 4: thin AGENTS.md, progress handoff, session rules
-    ├── motion-product-ui.md          # Optional Stage 1: SaaS / app chrome motion
-    ├── ai-product-primer.md          # Optional Stages 2–3: LLM/RAG/agents/evals (load only if in scope)
-    └── system-design-in-five-pages.md  # Optional Stages 2–3: verbatim five-page scale reference (skip local-only tier)
+Product: Async project board for remote agencies.
+Ideal client: 10–50 person creative agencies.
+CTA: Start free trial.
+Feel: Calm, premium, not “startup loud.”
+Stack: Next.js + PostgreSQL, Docker locally, AWS later.
+Compliance: Standard SaaS; no HIPAA.
+AI: None for v1.
+Scale: Cloud growth in year 2; not HA on day one.
 ```
 
-**Why this structure?**
-Using **progressive disclosure**, `SKILL.md` stays compact so it doesn't bloat your agent's context window when listed. When you run a specific pillar, the agent reads the corresponding `references/*.md` file in full—preserving 100% of the rules with zero dilution.
+### Scenario B — Existing repo (backend audit)
+
+> **Use `project-blueprint` to audit my backend and create `docs/BACKEND.md`.**
+
+The agent inspects routes, auth, queries, and Docker, cross-reads existing architecture/design docs, delivers a **severity-ranked audit**, proposes fixes with pros & cons, and only writes `docs/BACKEND.md` after you approve.
+
+### Scenario C — One pillar only
+
+| Goal | Prompt |
+| --- | --- |
+| Design only | *Run `project-blueprint` for frontend design and set up `docs/design.md`.* |
+| Architecture only | *Run `project-blueprint` to design `docs/ARCHITECTURE.md` for this repo.* |
+| Backend only | *Run `project-blueprint` for auth, permissions, and concurrency in `docs/BACKEND.md`.* |
+| Sync rules | *Use `project-blueprint` to sync `AGENTS.md`, `CLAUDE.md`, and Cursor/Antigravity rules with our docs.* |
+
+### After the blueprint — day-2 coding
+
+You **do not** need to re-invoke the skill for normal work. Always-on rules tell every agent to read `docs/*.md` before editing and to update specs when decisions change.
+
+**Liquid glass only?** Copy the [Liquid glass](AGENTS.md) section from [`AGENTS.md`](AGENTS.md) into your app — no full blueprint required.
+
+---
+
+## What you get
+
+<div align="center">
+
+| Deliverable | What’s inside |
+| --- | --- |
+| [`docs/design.md`](references/design-spec.md) | Brand, conversion hierarchy, tokens, Apple HIG, WCAG 2.2 AA, motion, folder map |
+| [`docs/ARCHITECTURE.md`](references/architecture-spec.md) | ADRs, C4, production tree, import boundaries, Docker, “where does new code go?” |
+| [`docs/BACKEND.md`](references/backend-spec.md) | Auth, RBAC/ABAC, concurrency playbook, OWASP, caches/queues, verify checklist |
+| `AGENTS.md` | Short map + verify-before-done + Liquid glass appendix |
+| `docs/progress.md` | Done / next / blocked between chats |
+| `.cursor/rules/` + `.agents/rules/` | Always-on `read-design`, `read-architecture`, `read-backend`, `session-harness` |
+
+</div>
+
+```mermaid
+mindmap
+  root((Project Blueprint))
+    Design pillar
+      Apple HIG
+      WCAG 2.2 AA
+      Conversion 3 jobs
+      Mobbin benchmarking
+    Architecture pillar
+      C4 containers
+      Monorepo boundaries
+      CI dep guards
+      Scale triggers
+    Backend pillar
+      OWASP Top 10
+      RBAC + row ownership
+      Double-entry defense
+      Audit mode
+    Governance
+      AGENTS map
+      Multi-session progress
+      Cross-AI rules
+```
+
+---
+
+## Data flow (what touches what)
+
+```mermaid
+sequenceDiagram
+    actor Dev as You
+    participant Skill as SKILL.md
+    participant Ref as references/
+    participant Doc as docs/
+    participant Agent as Future AI sessions
+
+    Dev->>Skill: "Use project-blueprint..."
+    Skill->>Skill: Phase 0 inspect
+    Skill->>Dev: Clarifying questions
+    Dev->>Skill: Answers + approvals
+    Skill->>Ref: Load pillar spec (full file)
+    Skill->>Dev: Options + pros/cons
+    Dev->>Skill: Approved choices
+    Skill->>Doc: Write locked spec
+    Skill->>Agent: Install AGENTS.md + rules
+    Agent->>Doc: Read before every change
+    Agent->>Doc: Update when decisions change
+```
 
 ---
 
 ## Installation
 
-Clone this repository directly into your AI coding agent's global (or workspace) skills directory.
+Clone into your agent’s skills folder (global or per-repo).
 
-### Google Antigravity (Global — Recommended)
+<table>
+<tr><th>Platform</th><th>Command</th></tr>
+<tr>
+<td><b>Antigravity</b> (global)</td>
+<td>
 
-**Windows (PowerShell):**
 ```powershell
+# Windows
 git clone https://github.com/calci07/project-blueprint.git "$HOME\.gemini\config\skills\project-blueprint"
 ```
 
-**macOS / Linux:**
 ```bash
+# macOS / Linux
 git clone https://github.com/calci07/project-blueprint.git ~/.gemini/config/skills/project-blueprint
 ```
 
-*(For workspace-only installation in Antigravity, clone into `.agents/skills/project-blueprint` inside your project root.)*
-
-### Claude Code
+</td>
+</tr>
+<tr>
+<td><b>Claude Code</b></td>
+<td>
 
 ```bash
-# Global
 git clone https://github.com/calci07/project-blueprint.git ~/.claude/skills/project-blueprint
-
-# Or per-project
-git clone https://github.com/calci07/project-blueprint.git .claude/skills/project-blueprint
 ```
 
-### OpenAI Codex / Cursor / Multi-Agent Repos
+</td>
+</tr>
+<tr>
+<td><b>Cursor / Codex / workspace</b></td>
+<td>
 
 ```bash
-# Shared workspace skill directory (discovered by Antigravity, Codex, Cursor, etc.)
 git clone https://github.com/calci07/project-blueprint.git .agents/skills/project-blueprint
 ```
 
-### Updating to the Latest Version
+</td>
+</tr>
+</table>
 
-```bash
-cd ~/.gemini/config/skills/project-blueprint && git pull
+**Update:** `cd` into the clone and run `git pull`.
+
+---
+
+## Repo layout
+
+```text
+project-blueprint/
+├── SKILL.md                 # Workflow, gates, reconciliation table
+├── README.md                # You are here
+├── AGENTS.md                # Liquid glass snippet (copied into apps at Stage 4)
+└── references/              # Full specs — loaded on demand (not summarized away)
+    ├── design-spec.md
+    ├── architecture-spec.md
+    ├── backend-spec.md
+    ├── harness-governance.md
+    ├── motion-product-ui.md      # optional — SaaS / app UI motion
+    ├── ai-product-primer.md      # optional — LLM / RAG / agents
+    └── system-design-in-five-pages.md  # optional — scale beyond local-only
 ```
 
----
-
-## How to Use It
-
-### 1. Full 3-Pillar Setup on a Brand-New Project (Greenfield)
-
-Open your empty or newly initialized project folder and prompt your agent:
-
-> *"Use the `project-blueprint` skill to plan this new project from scratch."*
-
-What happens next:
-1. The agent inspects the workspace and asks grouped clarifying questions (product goal, ideal client, brand feel, target stack, online vs. offline/local Docker, security sensitivity).
-2. **Stage 1 (Design):** Proposes 2–3 palettes (60/30/10 + WCAG contrast), 2–3 font pairings, and a section map with **Pros & Cons** → waits for your approval → writes `docs/design.md`.
-3. **Stage 2 (Architecture):** Reads `docs/design.md`, evaluates Repo/Frontend/Backend/API/Runtime options with **Pros & Cons** → waits for your approval → writes `docs/ARCHITECTURE.md` and syncs folder paths in `docs/design.md`.
-4. **Stage 3 (Backend & Security):** Reads both docs, proposes Auth, RBAC/ABAC, DB/Concurrency, and Caching/Queue options with **Pros & Cons** → waits for your approval → writes `docs/BACKEND.md`.
-5. **Stage 4 (Governance):** Generates harness-style `AGENTS.md`, `docs/progress.md`, `CLAUDE.md`, pillar `read-*` rules, and `session-harness` rules so every future session starts aligned and verifies before calling work done. AI-heavy products also get a short **AI product habits** block in `AGENTS.md` (details stay in `docs/ARCHITECTURE.md` / `docs/BACKEND.md`).
-
-### 2. Audit & Upgrade an Existing Codebase
-
-Open an existing repository and ask:
-
-> *"Use `project-blueprint` to audit my existing backend and generate `docs/BACKEND.md`."*
-
-What happens next:
-1. The agent detects existing routes, auth middleware, DB schemas/queries, Dockerfiles, and env handling.
-2. It reads any existing `docs/ARCHITECTURE.md` or `docs/design.md` first.
-3. It outputs a **Severity-Ranked Audit Report (`Critical / High / Medium / Low`)** pointing to exact file paths and business impact, followed by upgrade options with **Pros & Cons**.
-4. Only after you approve does it write `docs/BACKEND.md`, update your governance rules, and proceed with any requested refactors.
-
-### 3. Single-Pillar Runs (Modular Usage)
-
-You don't have to run all three pillars at once. Any single pillar automatically cross-reads the other existing docs and updates only its own section of `AGENTS.md` and rule files:
-
-- **Design only:** *"Run `project-blueprint` for frontend design and set up `docs/design.md`."*
-- **Architecture only:** *"Run `project-blueprint` to design `docs/ARCHITECTURE.md` for this repo."*
-- **Backend only:** *"Run `project-blueprint` to design our auth, permissions, and concurrency spec in `docs/BACKEND.md`."*
-- **Governance sync:** *"Use `project-blueprint` to sync `AGENTS.md`, `CLAUDE.md`, `.agents/rules/`, and `.cursor/rules/` with our docs."*
-
-### Liquid glass without a full blueprint
-
-Copy the **Liquid glass** section from [`AGENTS.md`](./AGENTS.md) (or `references/harness-governance.md`) into your app’s root `AGENTS.md`. Agents read that file before coding — no extra skill workflow required.
-
-### 4. Day-2 Ongoing Development
-
-Once your blueprint is generated, you don't need to re-invoke the skill for everyday coding:
-- Your always-on rules (`.agents/rules/`, `.cursor/rules/`, `AGENTS.md`, `CLAUDE.md`) automatically instruct every AI session to read `docs/design.md`, `docs/ARCHITECTURE.md`, and `docs/BACKEND.md` before planning or editing.
-- Whenever a design, architectural, or security decision changes, the agent is instructed to update the corresponding `docs/*.md` file in the same change so documentation never goes stale.
+**Progressive disclosure:** `SKILL.md` stays lean in the skill list. When a stage runs, the agent reads the matching `references/*.md` file **in full**.
 
 ---
 
-## Zero-Conflict Reconciliation Rules
+## Golden rules (non-negotiable)
 
-Because the three underlying briefs were originally authored independently, `SKILL.md` enforces a canonical reconciliation table so they work seamlessly as one system:
+| Rule | Why |
+| --- | --- |
+| **Approve before write** | No `docs/` files until you pick an option. |
+| **Inspect before ask** | Repo + existing docs first; questions only for gaps. |
+| **One path story** | Specs live in `docs/`; design ↔ architecture paths stay synced. |
+| **Map, not manual** | `AGENTS.md` points at `docs/`; pillar depth stays in pillar files. |
+| **Verify before done** | Harness rules require real lint/test/user-path checks. |
 
-| Area | Unified Standard |
-| :--- | :--- |
-| **Spec Locations** | All specs live cleanly under `docs/`: `docs/design.md`, `docs/ARCHITECTURE.md`, `docs/BACKEND.md` (+ optional `docs/adr/`). |
-| **Shared Paths** | `src/sections/` (marketing/editorial) + `src/features/` (app workflows) + `src/shared/tokens/` + `src/shared/ui/` are automatically synchronized between `docs/design.md` and `docs/ARCHITECTURE.md`. |
-| **File Delivery** | Specs are written directly to `docs/` after approval rather than flooding chat with giant copy-paste code blocks. |
-| **Multi-Agent Rules** | Map-style `AGENTS.md` + `docs/progress.md` + thin `CLAUDE.md` + pillar `read-*` + `session-harness` rules (`.agents/rules/`, `.cursor/rules/`). |
-| **Runtime Quality Gates** | Full checklist in `docs/design.md`; brief summary + pointer in `AGENTS.md`. |
+<details>
+<summary><b>Reconciliation table</b> (how the three pillars stay conflict-free)</summary>
+
+| Concern | Unified standard |
+| --- | --- |
+| Spec locations | `docs/design.md`, `docs/ARCHITECTURE.md`, `docs/BACKEND.md` (+ `docs/adr/` if needed) |
+| Delivery | Write to disk after approval; no giant chat paste unless you ask |
+| Shared paths | `sections/`, `features/`, `shared/tokens`, `shared/ui` aligned across design + architecture |
+| Runtime gates | Full checklist in `docs/design.md`; short pointer in `AGENTS.md` |
+| AI / scale extras | Optional primers in Stages 2–3; short habit pointers in `AGENTS.md` at Stage 4 |
+
+</details>
 
 ---
 
-## Customizing for Your Team
+<details>
+<summary><b>Full capabilities — Design pillar</b> (encoded in <code>references/design-spec.md</code>)</summary>
 
-Want to adapt this blueprint to your organization's house style?
-- Fork this repository and edit `references/design-spec.md`, `references/architecture-spec.md`, or `references/backend-spec.md`.
-- Or adjust default stage ordering and output conventions in `SKILL.md`.
-- Commit the customized skill to `.agents/skills/project-blueprint/` in your team's monorepo (or register it via `.agents/skills.json`) so every developer's agent uses the exact same standards.
+- **Apple HIG:** clarity, materials, Dynamic Type, SF Symbols, safe areas, RTL, print, multimodal input  
+- **Conversion science:** 3 page jobs (explain → trust → action), F-scan hierarchy, solid CTAs  
+- **WCAG 2.2 AA+:** contrast, targets, landmarks, reduced motion/transparency  
+- **Motion stack:** GSAP, ScrollTrigger, Lenis, Three.js — with mandatory teardown  
+- **Research workflow:** Mobbin MCP, Land-book, Apple HIG, Figma boards when available  
+- **12 core product patterns** + **10 specialized modules** (XR, Pay, Wallet, etc.) when in scope  
+
+</details>
+
+<details>
+<summary><b>Full capabilities — Architecture pillar</b> (<code>references/architecture-spec.md</code>)</summary>
+
+- **Frontend patterns:** feature folders, FSD, App Router colocation, local-first sync, islands, Tauri/Electron/Expo shells  
+- **Backend patterns:** modular monolith, hexagonal, DDD, event-driven/CQRS, proportionate microservices  
+- **Contracts:** OpenAPI, tRPC, GraphQL, gRPC — single source of truth  
+- **CI boundaries:** eslint-plugin-boundaries, import-linter, depguard, ArchUnit  
+- **Ops:** multi-stage Docker, compose parity, health checks, OpenTelemetry, testing trophy  
+
+</details>
+
+<details>
+<summary><b>Full capabilities — Backend pillar</b> (<code>references/backend-spec.md</code>)</summary>
+
+- **OWASP + API Top 10:** all ten pillars with concrete controls  
+- **Auth:** HttpOnly sessions, rotating refresh, passkeys — no tokens in `localStorage`  
+- **Authorization:** permission RBAC + ABAC/ReBAC/RLS — no hardcoded `role === "admin"`  
+- **Concurrency:** 4-layer double-entry defense, idempotency keys, `FOR UPDATE SKIP LOCKED`, outbox  
+- **Resilience:** rate limits, cache-aside, DLQ jobs, SIGTERM drain, `/healthz` + `/readyz`  
+- **Audit mode:** severity-ranked findings with paths before any refactor  
+
+</details>
+
+<details>
+<summary><b>Optional add-ons</b> (loaded only when your answers require them)</summary>
+
+| File | When |
+| --- | --- |
+| [`ai-product-primer.md`](references/ai-product-primer.md) | Chat, RAG, embeddings, or tool agents |
+| [`system-design-in-five-pages.md`](references/system-design-in-five-pages.md) | Not local-only / single-instance; growth or HA |
+| [`motion-product-ui.md`](references/motion-product-ui.md) | Logged-in product UI, dashboards, app chrome |
+
+</details>
+
+---
+
+## Customize for your team
+
+Fork and edit `references/*.md` or stage order in `SKILL.md`. Commit the fork to `.agents/skills/project-blueprint/` (or your org’s skills registry) so every developer shares the same standards.
+
+---
+
+<div align="center">
+
+<br>
+
+**Install the skill → prompt once → approve each gate → ship with aligned docs and rules.**
+
+<br>
+
+[Workflow source (`SKILL.md`)](SKILL.md) · [Report issues](https://github.com/calci07/project-blueprint/issues)
+
+</div>
