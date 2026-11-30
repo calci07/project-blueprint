@@ -235,6 +235,10 @@ The overall feel is premium, cinematic, and very creative. Motion is stunning, s
 - **Reduced motion:** Honor `prefers-reduced-motion`. Replace large parallax, zoom, or camera moves with calm opacity cross-fades or instant state changes. The same content and the same actions stay available. Nothing important exists only inside an animation.
 - **Cleanup:** When a view goes away, clean up after it: kill GSAP tweens and ScrollTriggers, destroy Lenis, cancel Anime.js instances, and dispose Three.js geometries, materials, textures, and the renderer.
 
+### Product UI motion (SaaS / app chrome)
+
+When the product includes logged-in dashboards, settings, dense forms, or other application chrome (not marketing-only), also read [motion-product-ui.md](./motion-product-ui.md) and copy its rules into `docs/design.md` under a **Product UI motion** heading. Marketing sections keep show-on-scroll, Lenis, and hero motion from this document—not the appendix.
+
 ### Inputs: gestures, pointing devices, keyboards, eyes, and drag-and-drop
 
 - **Gestures:** Follow standard platform gestures (tap, swipe, pinch, scroll). Never hijack system edge gestures, and always provide visible button or keyboard equivalents for any custom gesture.

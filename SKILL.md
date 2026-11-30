@@ -30,6 +30,7 @@ Load only the reference file(s) needed for the active stage(s):
 - **Pillar 3 — Backend & Security:** [references/backend-spec.md](./references/backend-spec.md)
 - **Stage 4 — Harness governance templates:** [references/harness-governance.md](./references/harness-governance.md)
 - **AI product surface only (optional):** [references/ai-product-primer.md](./references/ai-product-primer.md) — load in Stages 2–3 when chat, RAG, embeddings, or tool agents are in scope; never load for non-AI products.
+- **SaaS / app UI motion (optional):** [references/motion-product-ui.md](./references/motion-product-ui.md) — load in Stage 1 when logged-in product surfaces, dashboards, or app chrome are in scope; skip for marketing-only sites.
 
 ---
 
@@ -73,7 +74,7 @@ Before asking questions or proposing designs, inspect the current workspace:
 
 ## Stage 1: Frontend Design & Apple HIG (`docs/design.md`)
 
-1. **Read Full Spec:** Open and read [references/design-spec.md](./references/design-spec.md) completely.
+1. **Read Full Spec:** Open and read [references/design-spec.md](./references/design-spec.md) completely. If logged-in SaaS/app UI is in scope, also read [references/motion-product-ui.md](./references/motion-product-ui.md).
 2. **Gather Missing Context:**
    - Fill every blank line of the **Project** block with the user (*Name, What it is, Ideal client, One-line company description, Primary next action/CTA, Why they should care, Feel*).
    - If an existing UI/codebase exists, note existing brand assets, tokens, components, and gaps against Apple HIG / WCAG 2.2 AA / conversion goals.
@@ -86,7 +87,7 @@ Before asking questions or proposing designs, inspect the current workspace:
    - Present the proposed **Section & Folder Map** (`src/sections/...`, `src/shared/tokens/`, aligned with `docs/ARCHITECTURE.md` if it already exists) and initial **Visual Hierarchy** plan (3 jobs: explain → trust → action).
    - **WAIT for the user's explicit selection before writing `docs/design.md` or building any UI.**
 5. **Write `docs/design.md`:**
-   - Write the complete, locked specification directly to `docs/design.md` incorporating 100% of the approved decisions and mandatory rules from `design-spec.md` (Project block, core principles & branding, 3 jobs, folder map, 3 hierarchy questions answered per section, solid CTA policy, color/dark mode/materials tokens, typography/UX writing/inclusion, icons/media/charts/web views, mobile-first 320px+ layout/safe areas/RTL/print/accessibility, motion/loading/inputs/cleanup, core product patterns, and any relevant specialized experiences).
+   - Write the complete, locked specification directly to `docs/design.md` incorporating 100% of the approved decisions and mandatory rules from `design-spec.md` (Project block, core principles & branding, 3 jobs, folder map, 3 hierarchy questions answered per section, solid CTA policy, color/dark mode/materials tokens, typography/UX writing/inclusion, icons/media/charts/web views, mobile-first 320px+ layout/safe areas/RTL/print/accessibility, motion/loading/inputs/cleanup, core product patterns, and any relevant specialized experiences). When SaaS/app chrome is in scope, include the **Product UI motion** rules from `motion-product-ui.md`.
    - Summarize what was written and ask whether to proceed to **Stage 2: System Architecture** (or **Stage 4** on a single-pillar run).
 
 ---
