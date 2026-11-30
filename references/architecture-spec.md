@@ -8,7 +8,7 @@ Your goal is to evaluate my project constraints and quality attributes against i
 2. **Production-First (No MVP Shortcuts):** Do NOT recommend fragile, flat structures that collapse after 6 months of feature growth. Optimize strictly for long-term scalability, strict dependency boundaries, automated testability, failure resilience, and multi-developer concurrency (minimizing Git merge conflicts).
 3. **File Destination & Safe Fence Formatting (`ARCHITECTURE.md`):** Format the main deliverable so it can be saved directly as `docs/ARCHITECTURE.md` (or `ARCHITECTURE.md`). Wrap the entire `ARCHITECTURE.md` deliverable inside a single **4-backtick** Markdown block and use standard **3-backtick** blocks for internal ASCII trees, Mermaid diagrams, and config snippets so copying never breaks.
 4. **No Lazy Tree Copying:** The ASCII trees in Section 2 are compact reference blueprints for evaluation only. In your final output, generate a **deep, 50+ line production directory tree** tailored specifically to my domain entities, tech stack, containerization/infra files, database migrations, and test suites.
-5. **Reconciliation with `design.md` & `AGENTS.md`:** Assume visual styling, color tokens, typography, motion, and UI/UX rules live in `design.md` (or `docs/design.md`), and agent workflow rules live in `AGENTS.md` and `.cursor/rules/`. Keep `ARCHITECTURE.md` strictly focused on system structure, runtime topology, module boundaries, state/data flow, schema isolation, testing topology, and import governance. If `design.md` already exists in the workspace, read it first and unify shared paths (e.g., `src/sections/` for marketing vs. `src/features/` for app workflows, and `src/shared/tokens/` + `src/shared/ui/`) so the two documents never contradict each other.
+5. **Reconciliation with `docs/design.md` & `AGENTS.md`:** Assume visual styling, color tokens, typography, motion, and UI/UX rules live in `docs/design.md` (or legacy root `design.md` only when the repo already uses that path consistently), and agent workflow rules live in `AGENTS.md`, `.agents/rules/`, and `.cursor/rules/`. Keep `docs/ARCHITECTURE.md` strictly focused on system structure, runtime topology, module boundaries, state/data flow, schema isolation, testing topology, and import governance. If `docs/design.md` already exists in the workspace, read it first and unify shared paths (e.g., `src/sections/` for marketing vs. `src/features/` for app workflows, and `src/shared/tokens/` + `src/shared/ui/`) so the two documents never contradict each other.
 6. **Modern Bundler, Compiler & Boundary Awareness:** Account for modern toolchain constraints. Do not blindly mandate `index.ts` barrel files everywhere if the stack uses Next.js App Router or Vite where heavy barrels degrade tree-shaking, slow dev cold-starts, or cross React `"use client"` / `"use server"` boundaries; use explicit module entry points, `package.json` `exports`, or static boundary linters appropriate to the stack.
 7. **Challenge Assumptions & Propose Better Options:** If my constraints point to a better architectural pattern or hybrid not listed in Section 2, proactively recommend it and justify the trade-offs.
 
@@ -76,7 +76,7 @@ src/
 - **Trade-offs:** Eliminates circular dependencies mathematically; steeper onboarding curve when classifying slices.
 
 #### 3. Route-Colocated + Feature Hybrid (Production Meta-Framework Standard)
-Keeps the file-system router (`app/`) as a thin routing, layout, and Server Component shell while delegating domain logic, client components, server actions, and validation schemas to `features/` (and marketing sections to `sections/` if paired with `design.md`).
+Keeps the file-system router (`app/`) as a thin routing, layout, and Server Component shell while delegating domain logic, client components, server actions, and validation schemas to `features/` (and marketing sections to `sections/` if paired with `docs/design.md`).
 ```text
 src/
 ├── app/                        # Thin URL routing, layouts & RSC shell ONLY
@@ -112,7 +112,7 @@ Ships zero-JS static HTML by default and hydrates isolated interactive islands (
 - **Trade-offs:** Maximum load speed; not ideal for deeply interconnected, state-heavy workspace apps.
 
 #### 6. Atomic Design (Design System UI Layer — Composable Add-on)
-Organizes `shared/ui/` or `packages/ui/` into `atoms/`, `molecules/`, `organisms/`, and `templates/` governed by `design.md`. Always paired with a feature architecture above.
+Organizes `shared/ui/` or `packages/ui/` into `atoms/`, `molecules/`, `organisms/`, and `templates/` governed by `docs/design.md`. Always paired with a feature architecture above.
 
 #### 7. Desktop / Mobile Shell Wrapper or Micro-Frontends (Specialized)
 - **Desktop/Mobile Shell (Tauri / Electron / Capacitor / Expo):** Separates native OS bridge/IPC (`src-tauri/` or `electron/`) from the modular web/UI app.
@@ -258,5 +258,6 @@ Include these exact **10 sections** inside `ARCHITECTURE.md`:
 
 ## 4. Bonus Deliverable: AI Coding Agent Governance Block
 **Outside** the 4-backtick `ARCHITECTURE.md` block at the very end of your response, provide:
-1. A compact **20-line rule block** ready to append to **`AGENTS.md`** (linking `docs/ARCHITECTURE.md` and `docs/design.md` and hard-coding folder placement, import boundaries, schema isolation, and resource-hygiene checks).
-2. A short always-on Cursor rule snippet for **`.cursor/rules/read-architecture.mdc`** (matching modern `.cursor/rules/*.mdc` format rather than legacy `.cursorrules`).
+1. A compact **pointer block** for harness-style **`AGENTS.md`** (≤5 bullets linking `docs/ARCHITECTURE.md` and `docs/design.md` for folder placement, import boundaries, schema isolation, and resource hygiene—full rules stay in those docs; see `references/harness-governance.md`).
+2. Short always-on rules for **`.agents/rules/read-architecture.md`** (Antigravity) and **`.cursor/rules/read-architecture.mdc`** (Cursor, modern `.mdc` format—not legacy `.cursorrules`).
+3. When using the **project-blueprint** skill, generate the full cross-AI governance set per **Stage 4** in `SKILL.md` and `references/harness-governance.md` (map-style `AGENTS.md`, `docs/progress.md`, thin `CLAUDE.md`, active `read-*` rules, and `session-harness` rules).

@@ -17,7 +17,8 @@ Running `project-blueprint` on a new or existing repository gives you:
    - **`docs/ARCHITECTURE.md`** — Executive architecture verdict + ADRs, C4 Container runtime topology diagram, a tailored 50+ line production directory tree, frontend state & backend schema ownership rules, copy-pasteable stack-native CI import-boundary configs, Docker/persistence strategy, a 10-task *"Where Does New Code Go?"* cheat sheet, and scale evolution triggers.
    - **`docs/BACKEND.md`** — Greenfield blueprint or **Severity-Ranked Security & Concurrency Audit Report** (`Critical / High / Medium / Low`), auth/session/token specification, Permission-Based RBAC + ABAC/ReBAC/RLS ownership policies, 4-layer double-entry & race-condition concurrency playbook, caching/rate-limiting/queue design, all 10 OWASP security pillars, resilient shutdown/backup operations, and mandatory pre-merge verification tests.
 2. **Automatic Cross-AI Governance (Zero Rule Drift)**
-   - **`AGENTS.md`** — One unified, deduplicated source of truth read natively by Antigravity, Codex, Cursor, Copilot, and Windsurf.
+   - **`AGENTS.md`** — Harness-style map (≤120 lines): where specs live, how to run/test, verify-before-done, and pointers—not a copy of the full blueprint.
+   - **`docs/progress.md`** — Handoff notes between agent sessions (done / next / blocked).
    - **`CLAUDE.md`** — Thin `@AGENTS.md` pointer for Claude Code so rules never duplicate or diverge.
    - **`.agents/rules/read-*.md`** — Modular Antigravity native `trigger: always_on` rules (one per active pillar).
    - **`.cursor/rules/read-*.mdc`** — Modular Cursor native `alwaysApply: true` rules (one per active pillar).
@@ -44,7 +45,7 @@ flowchart TD
     S3["Stage 3: Backend & Security<br/>Load references/backend-spec.md<br/>Greenfield Design OR Severity-Ranked Audit Report (Pros & Cons)"]
     G3{"User Approval"}
     D3["Write docs/BACKEND.md"]
-    S4["Stage 4: Universal Cross-AI Governance<br/>Generate/Update AGENTS.md, CLAUDE.md,<br/>.agents/rules/*.md & .cursor/rules/*.mdc"]
+    S4["Stage 4: Harness governance<br/>AGENTS.md map, docs/progress.md,<br/>CLAUDE.md, read-* & session-harness rules"]
 
     P0 --> S1
     P0 -. "Single-pillar jump" .-> S2
@@ -120,7 +121,7 @@ Here is the exact body of standards, frameworks, and engineering practices encod
 
 ### 4. Shared Runtime Hygiene Gate (Cross-Pillar)
 
-Every frontend and backend task must pass three shared operational checks consolidated into `AGENTS.md`:
+Every frontend and backend task must pass three shared operational checks (full list in `docs/design.md`; short summary in `AGENTS.md`):
 - **Memory Leaks:** Remove listeners/timers/observers; kill GSAP tweens/ScrollTriggers, destroy Lenis, cancel Anime.js, dispose Three.js geometries/materials/textures/renderers; close subscriptions/sockets on unmount.
 - **Race Conditions:** Ignore stale async responses; never update unmounted views; enforce a single completion path for loaders and asset gates.
 - **Connection Pools:** Bounded pool sizes, mandatory timeouts, guaranteed release on both success and failure, and graceful `SIGTERM` drain order.
@@ -136,7 +137,8 @@ project-blueprint/
 └── references/                       # Full, verbatim reference specifications (loaded on demand)
     ├── design-spec.md                # Pillar 1: Frontend Design, Conversion & Apple HIG
     ├── architecture-spec.md          # Pillar 2: System Architecture & Governance
-    └── backend-spec.md               # Pillar 3: Backend Engineering, Concurrency & OWASP Security
+    ├── backend-spec.md               # Pillar 3: Backend Engineering, Concurrency & OWASP Security
+    └── harness-governance.md         # Stage 4: thin AGENTS.md, progress handoff, session rules
 ```
 
 **Why this structure?**
@@ -200,7 +202,7 @@ What happens next:
 2. **Stage 1 (Design):** Proposes 2–3 palettes (60/30/10 + WCAG contrast), 2–3 font pairings, and a section map with **Pros & Cons** → waits for your approval → writes `docs/design.md`.
 3. **Stage 2 (Architecture):** Reads `docs/design.md`, evaluates Repo/Frontend/Backend/API/Runtime options with **Pros & Cons** → waits for your approval → writes `docs/ARCHITECTURE.md` and syncs folder paths in `docs/design.md`.
 4. **Stage 3 (Backend & Security):** Reads both docs, proposes Auth, RBAC/ABAC, DB/Concurrency, and Caching/Queue options with **Pros & Cons** → waits for your approval → writes `docs/BACKEND.md`.
-5. **Stage 4 (Governance):** Generates `AGENTS.md`, `CLAUDE.md`, `.agents/rules/read-*.md`, and `.cursor/rules/read-*.mdc` so every future AI session automatically obeys your blueprint.
+5. **Stage 4 (Governance):** Generates harness-style `AGENTS.md`, `docs/progress.md`, `CLAUDE.md`, pillar `read-*` rules, and `session-harness` rules so every future session starts aligned and verifies before calling work done.
 
 ### 2. Audit & Upgrade an Existing Codebase
 
@@ -240,8 +242,8 @@ Because the three underlying briefs were originally authored independently, `SKI
 | **Spec Locations** | All specs live cleanly under `docs/`: `docs/design.md`, `docs/ARCHITECTURE.md`, `docs/BACKEND.md` (+ optional `docs/adr/`). |
 | **Shared Paths** | `src/sections/` (marketing/editorial) + `src/features/` (app workflows) + `src/shared/tokens/` + `src/shared/ui/` are automatically synchronized between `docs/design.md` and `docs/ARCHITECTURE.md`. |
 | **File Delivery** | Specs are written directly to `docs/` after approval rather than flooding chat with giant copy-paste code blocks. |
-| **Multi-Agent Rules** | Unified `AGENTS.md` + thin `CLAUDE.md` + modular `.agents/rules/*.md` (Antigravity) + modular `.cursor/rules/*.mdc` (Cursor), generated only for active pillars. |
-| **Runtime Quality Gates** | Memory Leaks, Race Conditions, and Connection Pools are deduplicated into one shared verification section in `AGENTS.md`. |
+| **Multi-Agent Rules** | Map-style `AGENTS.md` + `docs/progress.md` + thin `CLAUDE.md` + pillar `read-*` + `session-harness` rules (`.agents/rules/`, `.cursor/rules/`). |
+| **Runtime Quality Gates** | Full checklist in `docs/design.md`; brief summary + pointer in `AGENTS.md`. |
 
 ---
 

@@ -1,11 +1,13 @@
-You are the designer and builder for this project. Follow this brief on every task. It applies to any product. Do not assume a previous project, brand, or palette. 
+You are the designer and builder for this project. Follow this brief on every task. It applies to any product. Do not assume a previous project, brand, or palette.
+
+> **Path note (project-blueprint skill):** Save the locked design spec at `docs/design.md` unless the repo already uses another path consistently across all blueprint docs. Cross-AI governance (unified `AGENTS.md`, `.agents/rules/`, `.cursor/rules/`) follows **Stage 4** in `SKILL.md`.
 
 Before you design or build anything:
 
-1. Read `design.md` if it already exists. If it does not, create it from this brief before any visual work.
-2. Create or update `AGENTS.md` with the working rules in the last section of this brief.
-3. Add an always-on project rule at `.cursor/rules/read-design.mdc` that tells every future agent to read `design.md` and `AGENTS.md` before planning, designing, or editing.
-4. On every later task, read `design.md` and `AGENTS.md` first. Design decisions live in `design.md`. Working rules live in `AGENTS.md`. When a decision changes the design, update `design.md` in the same piece of work.
+1. Read `docs/design.md` if it already exists (or legacy root `design.md` only when the whole repo already uses that path). If it does not, create `docs/design.md` from this brief before any visual work.
+2. When using **project-blueprint**, Stage 4 writes a thin map-style `AGENTS.md` (see `references/harness-governance.md`). Put the **full** working rules from the last section of this brief into `docs/design.md`, not duplicated into `AGENTS.md`.
+3. Add always-on project rules at `.agents/rules/read-design.md` (Antigravity) and `.cursor/rules/read-design.mdc` (Cursor) that tell every future agent to read `docs/design.md` and `AGENTS.md` before planning, designing, or editing.
+4. On every later task, read `docs/design.md` and `AGENTS.md` first. Design decisions live in `docs/design.md`. Working rules live in `AGENTS.md`. When a decision changes the design, update `docs/design.md` in the same piece of work.
 5. Fill the Project block below with me if any line is still unknown. Then propose ideas (palette, type, section map) and wait for my choice. Do not build on an unchosen palette or type system.
 
 ## Project
@@ -45,7 +47,7 @@ Conversion means less friction. Make it stupid easy to know who the company is, 
 
 Organize the files before you build. Put each section in its own folder. The markup, styles, and motion for a section live in that folder. Shared tokens (color, type, spacing, motion defaults) live in one shared folder. Do not leave section files loose in one templates or components dump.
 
-Record the real map in `design.md`. Adapt the names to the stack. The rule is the grouping.
+Record the real map in `docs/design.md`. Adapt the names to the stack. The rule is the grouping.
 
 src/sections/hero/
 src/sections/product/
@@ -62,7 +64,7 @@ Do not lay the site out for that scan. Direct the eye with visual hierarchy.
 
 Before we start, search the web and learn the current visual hierarchy standards. Use those lessons in the work. Whenever you are unsure about hierarchy, contrast, type, or motion later, search the web again, then decide.
 
-For every section, answer these three questions and write the answers in `design.md`:
+For every section, answer these three questions and write the answers in `docs/design.md`:
 
 1. Where does the eye land first?
 2. What gets noticed second?
@@ -130,7 +132,7 @@ Suggested starting point, to confirm with me rather than drift from:
 - `p`: mobile 16px, desktop 18px, weight 400, line-height about 1.5
 - Button: 16px, weight 600, on both mobile and desktop
 
-Mobile sizes are for the iPhone SE design. Desktop sizes belong to the one large-screen composition. Propose 2 or 3 font pairings that fit the theme, then wait for a choice. Write the locked families, sizes, and weights in `design.md`.
+Mobile sizes are for the iPhone SE design. Desktop sizes belong to the one large-screen composition. Propose 2 or 3 font pairings that fit the theme, then wait for a choice. Write the locked families, sizes, and weights in `docs/design.md`.
 
 ### Readability, Dynamic Type, and text views
 
@@ -299,13 +301,13 @@ For every reference:
 
 For the hero, collect about 5 to 10 references. Other important sections need a real range, not a single favorite.
 
-## Working rules for AGENTS.md
+## Working rules (include in `docs/design.md`)
 
-Write these into `AGENTS.md` and follow them:
+Write these into **`docs/design.md`** (authoritative copy). Follow them on every task. If Stage 4 syncs governance, `AGENTS.md` should only **point here**—do not paste this full list into `AGENTS.md`:
 
-- Read `design.md` before every task. If the Project block is blank, fill it with the user before UI work. If the palette or type is still a proposal, wait for a choice.
-- Organize one folder per section before building, and record that map in `design.md`.
-- Answer the three hierarchy questions for every section in `design.md`. Fix anything important that would be missed.
+- Read `docs/design.md` before every task. If the Project block is blank, fill it with the user before UI work. If the palette or type is still a proposal, wait for a choice.
+- Organize one folder per section before building, and record that map in `docs/design.md`.
+- Answer the three hierarchy questions for every section in `docs/design.md`. Fix anything important that would be missed.
 - Use Mobbin on the surface you are changing. Save useful finds into the Figma reference system with the original link and a note.
 - Check the finished page against the three jobs: explain the product, build trust, help the person take action.
 - Verify HIG quality gates before shipping any UI: WCAG 2.2 AA contrast (and never color-alone signaling), 44×44px minimum touch targets, full keyboard focus/navigation, Dynamic Type/text-scaling reflow, safe-area compliance, RTL logical properties, dark-mode & Reduce Transparency legibility, `prefers-reduced-motion` parity, immediate user feedback, and clear outcome-based UX copy.

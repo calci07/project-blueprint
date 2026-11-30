@@ -10,8 +10,8 @@ This brief applies to **any project**—whether building a **new backend from sc
    - **Audit & Upgrade Mode** (existing backend/database found): Inspect the existing routes, auth layer, permissions, database schema, queries, caching, queues, Docker/env configs, and error handling first. Produce a **Severity-Ranked Audit Report** (Critical / High / Medium / Low) before proposing upgrades with **Pros & Cons**, then **wait for my approval** before refactoring.
 3. **Create Governance Files:**
    - Save the approved backend specification to `docs/BACKEND.md` (wrap the full file inside a single 4-backtick Markdown block when outputting in chat so internal 3-backtick code blocks copy cleanly).
-   - Append the backend & security rules from Section 5 into `AGENTS.md`.
-   - Add an always-on project rule at `.cursor/rules/read-backend.mdc` instructing future agents to read `docs/BACKEND.md`, `docs/ARCHITECTURE.md`, and `AGENTS.md` before modifying backend code, auth, or database schemas.
+   - At Stage 4, add only **pointers** to `docs/BACKEND.md` in map-style `AGENTS.md` (Section 5 bullets are not pasted wholesale).
+   - Add always-on project rules at `.agents/rules/read-backend.md` (Antigravity) and `.cursor/rules/read-backend.mdc` (Cursor) instructing future agents to read `docs/BACKEND.md`, `docs/ARCHITECTURE.md`, and `AGENTS.md` before modifying backend code, auth, or database schemas.
 4. **Update on Every Decision Change:** Whenever auth, schema, caching, queue, or security decisions evolve, update `docs/BACKEND.md` in the same piece of work.
 5. **Proportional Engineering (No Over-Engineering, No Shortcuts):** Always recommend the **best-fit option for this specific project's goal, runtime mode (cloud vs. offline/local Docker), and scale**—never bolt on unnecessary infrastructure (like Redis or microservices) without justifying it, and never skip non-negotiable security or data-integrity fundamentals.
 
@@ -137,13 +137,14 @@ After gathering context (or completing the Audit Report in Audit Mode) and recei
 
 ---
 
-## 5. Bonus Deliverable: AI Coding Agent Governance Block (for `AGENTS.md` & `.cursor/rules/`)
+## 5. Bonus Deliverable: AI Coding Agent Governance Block (for `AGENTS.md`, `.agents/rules/`, & `.cursor/rules/`)
 
 **Outside** the 4-backtick `docs/BACKEND.md` block at the very end of your response, output:
-1. A compact **Backend & Security Rule Block** ready to append to **`AGENTS.md`** covering:
+1. A compact **pointer block** for harness-style **`AGENTS.md`** (≤5 bullets linking `docs/BACKEND.md` for auth, permissions, concurrency, OWASP, and runtime hygiene—details stay in that doc) covering:
    - Read `docs/BACKEND.md`, `docs/ARCHITECTURE.md`, and `docs/design.md` before backend or schema edits.
    - Never hardcode role checks (`role === ...`) when permission + resource-ownership checks apply; enforce tenant/owner scoping on every query.
    - Never store auth tokens in `localStorage`; validate all inputs at the boundary; parameterize all queries; redact secrets/PII from logs.
    - Protect every critical write against double entries (UI guard + Idempotency Key + `UNIQUE` constraint / Upsert) and race conditions (Atomic SQL / Pessimistic or Optimistic Lock).
    - Pass the **Memory Leaks, Race Conditions, and Connection Pools** checks (bounded pools, timeouts, release on success/failure, graceful shutdown, stale-response guards) before marking any backend task done.
-2. A short always-on Cursor rule snippet for **`.cursor/rules/read-backend.mdc`**.
+2. Short always-on rules for **`.agents/rules/read-backend.md`** (Antigravity) and **`.cursor/rules/read-backend.mdc`** (Cursor).
+3. When using the **project-blueprint** skill, generate the full cross-AI governance set per **Stage 4** in `SKILL.md` and `references/harness-governance.md` (map-style `AGENTS.md`, `docs/progress.md`, thin `CLAUDE.md`, active `read-*` rules, and `session-harness` rules).

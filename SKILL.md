@@ -28,6 +28,7 @@ Load only the reference file(s) needed for the active stage(s):
 - **Pillar 1 — Frontend Design & Apple HIG:** [references/design-spec.md](./references/design-spec.md)
 - **Pillar 2 — System Architecture:** [references/architecture-spec.md](./references/architecture-spec.md)
 - **Pillar 3 — Backend & Security:** [references/backend-spec.md](./references/backend-spec.md)
+- **Stage 4 — Harness governance templates:** [references/harness-governance.md](./references/harness-governance.md)
 
 ---
 
@@ -38,11 +39,13 @@ Where the three verbatim reference specs differ on paths, IDE rule files, or cha
 
 | Concern | Reconciled Standard (Overrides Verbatim Spec Differences) |
 | :--- | :--- |
-| **Spec File Locations** | Store all three specs under `docs/`: `docs/design.md`, `docs/ARCHITECTURE.md`, and `docs/BACKEND.md` (plus `docs/adr/` if ADRs are created). If an existing repo already has a root `design.md`, `ARCHITECTURE.md`, or `BACKEND.md`, ask the user whether to move it to `docs/` or preserve the existing path consistently across all files. |
+| **Spec File Locations** | Store all three specs under `docs/`: `docs/design.md`, `docs/ARCHITECTURE.md`, and `docs/BACKEND.md` (plus `docs/adr/` if ADRs are created). The verbatim pillar refs in `references/*.md` use the same `docs/` paths (legacy root files only when the whole repo already does). If an existing repo already has a root `design.md`, `ARCHITECTURE.md`, or `BACKEND.md`, ask the user whether to move it to `docs/` or preserve the existing path consistently across all files. |
 | **Deliverable Output Mode** | After the user approves each stage's options, **write the finalized spec directly to disk** (`docs/design.md`, `docs/ARCHITECTURE.md`, `docs/BACKEND.md`) and reply with a concise summary and clickable file link. Do **not** dump giant 4-backtick copy-paste blocks into chat unless the user explicitly asks for raw Markdown in chat. |
 | **Shared Folder Map Alignment** | Marketing/editorial sections (`src/sections/` or `apps/web/src/sections/`) and shared design tokens (`src/shared/tokens/` or `packages/ui/tokens/`) in `docs/design.md` MUST match the production directory tree in `docs/ARCHITECTURE.md` (`src/features/` for app workflows, `src/shared/ui/` for design system primitives). Whenever Stage 2 adapts paths for a framework or monorepo, update `docs/design.md`'s folder map in the same turn. |
-| **Shared Runtime Quality Gates** | The **Memory Leaks, Race Conditions, and Connection Pools** checks appear across Design, Architecture, and Backend. Write them once as a dedicated shared section in `AGENTS.md` covering both frontend animation/UI cleanup (GSAP, Lenis, Anime.js, Three.js, listeners, stale responses) and backend resources (bounded pools, timeouts, release on error, graceful `SIGTERM` shutdown). |
-| **Cross-AI Governance Files** | Never emit Cursor-only rules. Generate one unified source of truth in root `AGENTS.md`, a thin pointer in root `CLAUDE.md` (for Claude Code), modular Antigravity always-on rules in `.agents/rules/*.md`, and modular Cursor always-on rules in `.cursor/rules/*.mdc` (matching only the pillars active in the repo). |
+| **Shared Runtime Quality Gates** | Write the **full** memory / race / pool checklist once in `docs/design.md` (required by `design-spec.md`). In `AGENTS.md`, only a **short summary + pointer** to that section—never duplicate the full three-category list. |
+| **`AGENTS.md` shape (map, not manual)** | Target **≤120 lines**. Pointers and run/test commands only; pillar rules stay in `docs/design.md`, `docs/ARCHITECTURE.md`, and `docs/BACKEND.md`. Follow [references/harness-governance.md](./references/harness-governance.md) at Stage 4. |
+| **Multi-session handoff** | Create or update `docs/progress.md` at Stage 4. Agents read it at session start and update **Done / Next / Blocked** when ending substantive work. |
+| **Cross-AI Governance Files** | Never emit Cursor-only rules. Generate harness-style root `AGENTS.md`, thin `CLAUDE.md`, pillar `read-*` rules, plus **`session-harness`** rules in `.agents/rules/` and `.cursor/rules/`, only for pillars that exist in the workspace. |
 | **Default Full-Run Order** | Run full 3-pillar setups in this order: **1. Frontend Design → 2. System Architecture → 3. Backend & Security → 4. Cross-AI Governance** (unless the user explicitly requests a different order). |
 
 ---
@@ -124,17 +127,27 @@ Before asking questions or proposing designs, inspect the current workspace:
 
 ## Stage 4: Cross-AI Governance Setup
 
-Generate or update governance files so **every AI coding agent** (Antigravity, Claude Code, Codex, Cursor, Copilot, etc.) enforces all active blueprint specs automatically. Only reference docs that actually exist in the workspace.
+1. **Read** [references/harness-governance.md](./references/harness-governance.md) completely.
+2. Generate or update governance files so **every AI coding agent** (Antigravity, Claude Code, Codex, Cursor, Copilot, etc.) uses the same map. Only reference `docs/*.md` files that actually exist.
 
-### 1. Unified `AGENTS.md` (Root — Universal Source of Truth)
+### 1. Unified `AGENTS.md` (Root — Map, Not Manual)
 
-Create or surgically update root `AGENTS.md`. Preserve any pre-existing project-specific rules outside these sections. Include only sections corresponding to active `docs/*.md` files:
+Create or surgically update root `AGENTS.md` using the template in `harness-governance.md`. **Target ≤120 lines.** Preserve pre-existing custom sections.
 
-- **`## Project Blueprint Docs`:** List active spec paths (`docs/design.md`, `docs/ARCHITECTURE.md`, `docs/BACKEND.md`) and mandate reading them before planning or editing, and updating the corresponding doc in the same turn whenever a decision changes.
-- **`## Frontend Design & Apple HIG Rules`** *(when `docs/design.md` exists)*: Include all working rules from `references/design-spec.md` (check blank Project block / unchosen palette or type before UI work; one folder per section recorded in `docs/design.md`; answer 3 hierarchy questions per section; use Mobbin/Figma reference flow; verify 3 page jobs; enforce all Apple HIG & WCAG 2.2 AA quality gates).
-- **`## System Architecture Rules`** *(when `docs/ARCHITECTURE.md` exists)*: Enforce locked repo/folder placement per the Cheat Sheet, strict unidirectional import boundaries and public module facades, schema isolation (no cross-module SQL joins), single-source-of-truth API contracts, and stack-native boundary lint compliance.
-- **`## Backend & Security Rules`** *(when `docs/BACKEND.md` exists)*: Enforce permission-based RBAC + object/tenant-level ownership on every query/action (never hardcoded role checks alone), no auth tokens in `localStorage`, boundary schema validation, 100% parameterized queries, PII/secret log redaction, RFC 9457 safe error envelopes, 4-layer double-entry protection, and explicit concurrency primitives on critical writes.
-- **`## Shared Runtime Quality Gates (Memory Leaks, Race Conditions & Connection Pools)`** *(always include)*: Combine the exact checks from `design-spec.md`, `architecture-spec.md`, and `backend-spec.md` (cleanup listeners/timers/observers/GSAP/Lenis/Anime.js/Three.js; stale-response & unmounted-view guards; single completion path for loaders; bounded pools, timeouts, release on success/failure, graceful `SIGTERM` shutdown).
+**Do**
+
+- Doc table, real run/build/test/lint commands (from manifests and `docs/ARCHITECTURE.md`)
+- Canonical `docs/` paths and pointer bullets per active pillar (≤5 bullets each, no spec paste)
+- **Verification before done**, **Multi-session workflow**, **Learned rules**, permissions table, short runtime-gates summary
+
+**Do not**
+
+- Paste full sections from `references/*.md` or duplicate long checklists already in `docs/design.md`
+- Maintain separate root `design.md` / `ARCHITECTURE.md` paths in governance unless the user locked a legacy layout in Phase 0
+
+### 1b. `docs/progress.md` (Session handoff)
+
+Create if missing (or refresh **Updated** date and empty placeholders). Agents use this between chats; see template in `harness-governance.md`.
 
 ### 2. `CLAUDE.md` (Root — Thin Pointer for Claude Code)
 
@@ -175,6 +188,10 @@ Create one small file per active pillar using Antigravity's native `trigger: alw
   Read `docs/BACKEND.md`, `docs/ARCHITECTURE.md`, and `AGENTS.md` before modifying APIs, auth, permissions, database schemas, queries, caching, queues, or security configs. Update `docs/BACKEND.md` whenever backend or security decisions change.
   ```
 
+### 3b. Session harness rules (always create at Stage 4)
+
+Add `.agents/rules/session-harness.md` and `.cursor/rules/session-harness.mdc` per `harness-governance.md` (read `AGENTS.md` + `docs/progress.md` at start; update progress and pass verification before done).
+
 ### 4. Cursor Modular Always-On Rules (`.cursor/rules/*.mdc`)
 
 Mirror the exact same active pillars in `.cursor/rules/` using modern Cursor `.mdc` frontmatter so teams/workflows using Cursor stay 100% aligned:
@@ -213,4 +230,4 @@ Before concluding any full or single-pillar run, verify:
 1. **Zero Conflicts:** Folder paths, stack choices, auth/UI flows, and shared tokens agree across all existing `docs/*.md` files.
 2. **100% Fidelity:** Every required section of each executed reference spec is complete—no generic placeholders, no skipped OWASP/HIG/concurrency rules.
 3. **Approval Honored:** Every locked decision in `docs/*.md` was explicitly approved by the user before writing.
-4. **Governance Synced:** `AGENTS.md`, `CLAUDE.md`, `.agents/rules/*.md`, and `.cursor/rules/*.mdc` exist, contain valid frontmatter, and reference only real, existing `docs/*.md` paths.
+4. **Governance Synced:** Harness-style `AGENTS.md` (≤120 lines, map not manual), `docs/progress.md`, `CLAUDE.md`, active pillar `read-*` rules, `session-harness` rules, valid frontmatter, and only real `docs/*.md` paths.
