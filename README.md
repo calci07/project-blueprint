@@ -138,7 +138,8 @@ project-blueprint/
     ├── design-spec.md                # Pillar 1: Frontend Design, Conversion & Apple HIG
     ├── architecture-spec.md          # Pillar 2: System Architecture & Governance
     ├── backend-spec.md               # Pillar 3: Backend Engineering, Concurrency & OWASP Security
-    └── harness-governance.md         # Stage 4: thin AGENTS.md, progress handoff, session rules
+    ├── harness-governance.md         # Stage 4: thin AGENTS.md, progress handoff, session rules
+    └── ai-product-primer.md          # Optional Stages 2–3: LLM/RAG/agents/evals (load only if in scope)
 ```
 
 **Why this structure?**
@@ -202,7 +203,7 @@ What happens next:
 2. **Stage 1 (Design):** Proposes 2–3 palettes (60/30/10 + WCAG contrast), 2–3 font pairings, and a section map with **Pros & Cons** → waits for your approval → writes `docs/design.md`.
 3. **Stage 2 (Architecture):** Reads `docs/design.md`, evaluates Repo/Frontend/Backend/API/Runtime options with **Pros & Cons** → waits for your approval → writes `docs/ARCHITECTURE.md` and syncs folder paths in `docs/design.md`.
 4. **Stage 3 (Backend & Security):** Reads both docs, proposes Auth, RBAC/ABAC, DB/Concurrency, and Caching/Queue options with **Pros & Cons** → waits for your approval → writes `docs/BACKEND.md`.
-5. **Stage 4 (Governance):** Generates harness-style `AGENTS.md`, `docs/progress.md`, `CLAUDE.md`, pillar `read-*` rules, and `session-harness` rules so every future session starts aligned and verifies before calling work done.
+5. **Stage 4 (Governance):** Generates harness-style `AGENTS.md`, `docs/progress.md`, `CLAUDE.md`, pillar `read-*` rules, and `session-harness` rules so every future session starts aligned and verifies before calling work done. AI-heavy products also get a short **AI product habits** block in `AGENTS.md` (details stay in `docs/ARCHITECTURE.md` / `docs/BACKEND.md`).
 
 ### 2. Audit & Upgrade an Existing Codebase
 

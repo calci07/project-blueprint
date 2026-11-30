@@ -27,6 +27,7 @@ This brief applies to **any project**—whether building a **new backend from sc
 - **Data Sensitivity & Compliance:** [e.g., Personal local data / PII & Payment records / HIPAA / SOC2 / Multi-tenant B2B isolation]
 - **Existing Stack / Constraints (if any):** [e.g., Node.js/Fastify + PostgreSQL + Drizzle / Python FastAPI / Go / Open to recommendations]
 - **Critical Operations Requiring Strict Integrity:** [e.g., Payments, inventory deduction, balance transfers, bookings, form submissions, report generation]
+- **AI / LLM surface (if any):** [None / Model API only / RAG / Agents with tools] — if not None, read `references/ai-product-primer.md` before proposing backend options.
 
 ---
 
@@ -94,13 +95,25 @@ Evaluate whether **Redis** (RAM-backed datastore) is warranted now or deferred u
 3. **Background Queues (The Kitchen Ticket Line):** Offload slow or unreliable work (emails, PDF/export generation, media processing, webhooks, heavy reports) from the HTTP request cycle so the server replies immediately (`202 Accepted`) while isolated workers process jobs with **exponential backoff retries, idempotent handlers, timeouts, and a Dead-Letter Queue (DLQ)**.
 - *Proportionality Check:* For lightweight local/offline Docker apps, evaluate whether **PostgreSQL (`FOR UPDATE SKIP LOCKED` + unlogged/materialized views)** or **in-process bounded LRU cache** avoids running an extra Redis container until load requires it. State the pros/cons clearly.
 
+### F. LLM, RAG & Agent Backends (evaluate only when AI surface ≠ None)
+
+Apply `references/ai-product-primer.md` and present **Pros & Cons** for:
+
+1. **Model gateway** — single backend module for provider keys, timeouts, retries, token budgets, and structured output validation at the boundary.
+2. **RAG pipeline ownership** — chunking, embedding jobs, index versioning, and **retrieval-only tests** in CI (right chunk in top *k* for golden questions).
+3. **Tool execution** — server-side only; typed args; deny-list dangerous ops; human confirmation for spend, delete, or outbound messaging.
+4. **Async AI work** — queue + idempotent workers (same DLQ/retry discipline as Section E); never hold HTTP open on long generations.
+5. **Eval baseline** — stored eval set + automated scores; block deploy if regression vs. last baseline (mirror harness “verify before done”).
+
+**LLM-specific security (in addition to OWASP §3):** treat retrieved docs, uploads, and pasted user text as **untrusted**; defend against prompt injection; rate-limit AI endpoints aggressively; redact secrets/PII from prompts and logs sent to vendors.
+
 ---
 
 ## 3. Non-Negotiable Security Architecture Checklist (OWASP Top 10 & API Security Top 10)
 
 Every backend specification and audit MUST address all 10 security pillars explicitly:
 1. **Input Validation & Mass-Assignment Protection:** Validate and sanitize all inputs (body, query, params, headers, webhooks) at the transport boundary using strict schemas (Zod/Pydantic/Valibot/Go struct validation). Strip or reject unknown fields; enforce payload size limits.
-2. **Injection Defense:** 100% parameterized queries / query builders / ORM bindings—zero string-concatenated SQL, shell commands, or template interpolation.
+2. **Injection Defense:** 100% parameterized queries / query builders / ORM bindings—zero string-concatenated SQL, shell commands, or template interpolation. **When LLM/RAG/agents are in scope:** also address **prompt injection** (untrusted content must not override system policy or trigger privileged tools); separate or harden tool tiers; never concatenate untrusted text into privileged system prompts without sanitization policy.
 3. **Broken Object & Function Level Auth (BOLA / BFLA):** Enforce *both* permission checks and resource/tenant ownership checks on every single endpoint and background action—default deny.
 4. **Cryptography & Password Hygiene:** Hash passwords with **Argon2id** (or properly costed bcrypt/scrypt—never SHA/MD5). Use constant-time comparison for tokens/HMACs. Enforce TLS in transit and encrypt sensitive secrets/PII at rest where required.
 5. **Web & API Hardening:** Strict CORS allowlist (never `*` with credentials), CSRF protection for cookie-authenticated state changes (`SameSite` + CSRF token / origin validation), security headers (`Content-Security-Policy`, `Strict-Transport-Security`, `X-Content-Type-Options: nosniff`, `Referrer-Policy`).
@@ -133,7 +146,7 @@ After gathering context (or completing the Audit Report in Audit Mode) and recei
 8. **Resilience, Resource Hygiene & Operations:**
    - Connection pool bounds, query/HTTP timeouts, circuit breakers/retries, graceful `SIGTERM` shutdown order (stop accepting HTTP -> drain in-flight requests -> stop queue workers -> close Redis/DB pools).
    - Expand-and-contract DB migrations, automated local/cloud backup & restore commands, and health endpoints (`/healthz`, `/readyz`).
-9. **Security & Concurrency Verification Checklist (Tests Required Before Merge):** Concrete automated test cases to verify: BOLA/IDOR rejection, missing-permission rejection, duplicate-submission idempotency, concurrent race-condition stress test (parallel requests hitting the same record), rate-limit enforcement, and invalid-payload rejection.
+9. **Security & Concurrency Verification Checklist (Tests Required Before Merge):** Concrete automated test cases to verify: BOLA/IDOR rejection, missing-permission rejection, duplicate-submission idempotency, concurrent race-condition stress test (parallel requests hitting the same record), rate-limit enforcement, and invalid-payload rejection. **If AI surface ≠ None:** add retrieval golden-set checks, structured-output/schema tests, eval baseline regression gate, and prompt-injection regression cases for untrusted-ingest paths.
 
 ---
 

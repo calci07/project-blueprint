@@ -33,6 +33,10 @@ Your goal is to evaluate my project constraints and quality attributes against i
 - **Tenancy, Security & Compliance:** [e.g., Single-user local / Multi-tenant org isolation (RLS or tenant_id) / Strict PII/HIPAA/SOC2 audit trail]
 - **Primary Scalability / Maintenance Bottleneck:** [e.g., Complex evolving business rules / Offline sync & local DB migrations / Heavy 3rd-party integrations / Massive shared UI state / High team velocity without breaking adjacent features]
 
+### AI / LLM surface (skip if none)
+- **AI product surface:** [None / Single-shot chat or completion / RAG over private or org docs / Multi-step agents with tools]
+- If **not None**, the evaluating agent must read `references/ai-product-primer.md` before proposing architecture options.
+
 ---
 
 ## 2. Production Reference Patterns & Blueprints to Evaluate
@@ -208,6 +212,26 @@ Separate repositories communicating via versioned, automated contract packages (
 
 #### 3. API Contract Discipline (Required in Both Strategies)
 Explicitly choose and enforce a single source of truth for Frontend <-> Backend contracts (e.g., **OpenAPI/Swagger codegen**, **tRPC**, **GraphQL schema-first**, or **Protobuf/gRPC**) so runtime payloads and types never drift.
+
+### D. AI Product Architecture (evaluate only when AI surface ≠ None)
+
+Use the **decision ladder** from `references/ai-product-primer.md`:
+
+```text
+Need predictable steps?     → Fixed workflow (no agent loop)
+Need private/org knowledge? → RAG (vector ± keyword, optional rerank) before fine-tune
+Need style/format only?     → Prompting or fine-tune — not RAG for facts
+Path truly unpredictable?   → Agent loop + few tools — short steps, verify between steps
+```
+
+In the mandatory gate, present **Pros & Cons** for: where model calls run (edge vs. API vs. worker), whether a vector store is justified now vs. deferred, sync vs. queued inference, and tool/MCP boundaries. Reject “agent everything” and “vector DB on day one” unless the user’s surface requires them.
+
+When AI surface ≠ None, `docs/ARCHITECTURE.md` must also document (in **§8 Cross-Cutting** or a dedicated **AI runtime** subsection):
+
+- Components (embedder, index, model gateway, workers) on the C4 diagram
+- Request path: retrieve → augment prompt → generate (and tool loop if applicable)
+- Proportionality triggers (when to add hybrid search, reranker, separate worker)
+- Token/cost/latency observability hooks (correlation ids, no secret logging)
 
 ---
 
