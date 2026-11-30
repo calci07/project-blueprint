@@ -37,6 +37,10 @@ Your goal is to evaluate my project constraints and quality attributes against i
 - **AI product surface:** [None / Single-shot chat or completion / RAG over private or org docs / Multi-step agents with tools]
 - If **not None**, the evaluating agent must read `references/ai-product-primer.md` before proposing architecture options.
 
+### Scale & reliability tier (skip primer if local-only)
+- **Scale & reliability tier:** [Local-only / single instance — no HA or burst traffic path | Cloud growth — thousands of users, peaks matter | HA / traffic spikes — multi-instance, formal uptime, bursty or public API scale]
+- If tier is **not** Local-only, the evaluating agent must read `references/system-design-in-five-pages.md` before proposing architecture options and must cite **back-of-envelope** traffic (avg vs peak) from page 1 in the mandatory gate.
+
 ---
 
 ## 2. Production Reference Patterns & Blueprints to Evaluate
@@ -277,6 +281,7 @@ Include these exact **10 sections** inside `ARCHITECTURE.md`:
    - Provide a Markdown table mapping **10 common tasks** (*Adding a UI primitive*, *Adding a feature workflow/form*, *Adding an API endpoint/server action*, *Adding a DB table + migration*, *Adding a 3rd-party SDK/adapter*, *Adding a background job/webhook*, *Requesting data from another domain module*, *Adding unit/integration/E2E tests*, *Adding an env variable/secret*, *Adding a Docker service or infra config*) to the exact folder path and governing boundary rule.
 10. **Scale Horizon & Evolution Triggers:**
     - Define concrete quantitative and qualitative thresholds indicating a module or layer has outgrown its current structure, plus the low-risk refactoring playbook (e.g., promoting a CRUD module to Hexagonal/DDD, migrating local SQLite/Docker DB to cloud-synced Postgres, or extracting a hot module into an independent worker/service).
+    - When tier ≠ Local-only, apply `references/system-design-in-five-pages.md` (all five pages): document vertical→horizontal trigger, **stateless app tier** (sessions, uploads, CDN for static), load-balancer/health-check/Multi-AZ plan when HA tier applies, cache/CDN proportionality, read-replica vs shard triggers, and CAP stance per data domain (CP vs AP).
 
 ---
 

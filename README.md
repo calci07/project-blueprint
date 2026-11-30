@@ -139,7 +139,8 @@ project-blueprint/
     ├── backend-spec.md               # Pillar 3: Backend Engineering, Concurrency & OWASP Security
     ├── harness-governance.md         # Stage 4: thin AGENTS.md, progress handoff, session rules
     ├── motion-product-ui.md          # Optional Stage 1: SaaS / app chrome motion
-    └── ai-product-primer.md          # Optional Stages 2–3: LLM/RAG/agents/evals (load only if in scope)
+    ├── ai-product-primer.md          # Optional Stages 2–3: LLM/RAG/agents/evals (load only if in scope)
+    └── system-design-in-five-pages.md  # Optional Stages 2–3: verbatim five-page scale reference (skip local-only tier)
 ```
 
 **Why this structure?**

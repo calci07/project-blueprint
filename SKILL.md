@@ -30,6 +30,7 @@ Load only the reference file(s) needed for the active stage(s):
 - **Pillar 3 — Backend & Security:** [references/backend-spec.md](./references/backend-spec.md)
 - **Stage 4 — Harness governance templates:** [references/harness-governance.md](./references/harness-governance.md)
 - **AI product surface only (optional):** [references/ai-product-primer.md](./references/ai-product-primer.md) — load in Stages 2–3 when chat, RAG, embeddings, or tool agents are in scope; never load for non-AI products.
+- **Scale & reliability (optional):** [references/system-design-in-five-pages.md](./references/system-design-in-five-pages.md) — *System Design in Five Pages*; load in Stages 2–3 when deploy is not purely **local-only / single-instance** with no burst traffic or HA path (see reconciliation table); skip for static sites and explicit one-box local scope.
 - **SaaS / app UI motion (optional):** [references/motion-product-ui.md](./references/motion-product-ui.md) — load in Stage 1 when logged-in product surfaces, dashboards, or app chrome are in scope; skip for marketing-only sites.
 
 ---
@@ -50,6 +51,7 @@ Where the three verbatim reference specs differ on paths, IDE rule files, or cha
 | **Cross-AI Governance Files** | Never emit Cursor-only rules. Generate harness-style root `AGENTS.md`, thin `CLAUDE.md`, pillar `read-*` rules, plus **`session-harness`** rules in `.agents/rules/` and `.cursor/rules/`, only for pillars that exist in the workspace. |
 | **Default Full-Run Order** | Run full 3-pillar setups in this order: **1. Frontend Design → 2. System Architecture → 3. Backend & Security → 4. Cross-AI Governance** (unless the user explicitly requests a different order). |
 | **AI product primer** | If **AI product surface ≠ None** (chat, RAG, agents), read [references/ai-product-primer.md](./references/ai-product-primer.md) during Stages 2–3 and encode decisions in `docs/ARCHITECTURE.md` / `docs/BACKEND.md`. At Stage 4, add the optional **AI product habits** pointer block from `harness-governance.md` to `AGENTS.md` (still ≤120 lines). Skip the primer entirely when there is no LLM surface. |
+| **System design in five pages** | If **scale & reliability tier ≠ Local-only** (see Phase 0), read [references/system-design-in-five-pages.md](./references/system-design-in-five-pages.md) during Stages 2–3; encode numbers, statelessness, cache/queue/replica triggers in `docs/ARCHITECTURE.md` / `docs/BACKEND.md`. At Stage 4, add optional **Scale & resilience habits** pointers from `harness-governance.md` when tier is **Cloud growth** or **HA / spikes**. Skip when the user locks **local-only / single-instance** with no growth or HA requirements. |
 
 ---
 
@@ -67,7 +69,7 @@ Before asking questions or proposing designs, inspect the current workspace:
    - **Single-Pillar / Partial Run:** If the user asked for one pillar (e.g., *"audit my backend"*, *"set up design.md"*, *"create ARCHITECTURE.md"*), jump straight to that stage while reading any existing companion docs, then finish with Stage 4 to update only that pillar's governance rules.
 4. **Never Guess Missing Context:**
    - Summarize what you found in the workspace in 3–5 concise bullets.
-   - Ask grouped clarifying questions ONLY for information missing from the codebase and existing docs (e.g., product goal, ideal client, tech stack preferences, online vs. offline/local Docker runtime, security/compliance sensitivity, **and whether the product includes an AI surface** — None, chat/completion, RAG over private docs, or multi-step agents).
+   - Ask grouped clarifying questions ONLY for information missing from the codebase and existing docs (e.g., product goal, ideal client, tech stack preferences, online vs. offline/local Docker runtime, security/compliance sensitivity, **scale & reliability tier** — Local-only / Cloud growth / HA or traffic spikes — **and whether the product includes an AI surface** — None, chat/completion, RAG over private docs, or multi-step agents).
    - **Stop and wait for answers** before proposing options or writing files.
 
 ---
@@ -99,6 +101,7 @@ Before asking questions or proposing designs, inspect the current workspace:
    - Read `docs/design.md` (and `docs/BACKEND.md` if present) so product flows, `sections/`, `shared/tokens/`, and stack constraints are respected.
    - Ask grouped clarifying questions for any unanswered fields in Section 1 of `architecture-spec.md` (*Scale 1–3 yrs, Team Size, Frontend/Backend/API/DB stack, Connectivity/Offline vs. Cloud mode, Deployment/Docker target, Tenancy/Compliance, Primary Bottleneck, **AI product surface***).
    - If **AI product surface ≠ None**, read [references/ai-product-primer.md](./references/ai-product-primer.md) before proposing architecture options.
+   - If **scale & reliability tier ≠ Local-only**, read [references/system-design-in-five-pages.md](./references/system-design-in-five-pages.md) before proposing architecture options (back-of-envelope traffic, stateless tier, evolution triggers).
 3. **Evaluate & Propose Options With Pros & Cons (Mandatory Gate):**
    - Independently evaluate **Repository Strategy**, **Frontend Pattern**, **Backend Pattern**, **API & Contracts**, **State/Data Ownership**, and **Runtime/Container Topology** against Section 2 of `architecture-spec.md`.
    - Challenge weak assumptions and propose better hybrids when warranted.
@@ -121,6 +124,7 @@ Before asking questions or proposing designs, inspect the current workspace:
      - **Greenfield Mode:** Ask grouped clarifying questions for any unanswered fields in Section 1 of `backend-spec.md` (*Interactivity Profile, Scale/Concurrency, Data Sensitivity/Compliance, Critical Operations Requiring Strict Integrity*).
      - **Audit & Upgrade Mode:** Inspect existing routes/controllers, auth/session/token handling, permission & ownership checks, DB schemas/migrations/queries, caching, rate limits, background jobs, Docker/env configs, and error handlers. First present a **Severity-Ranked Audit Report** (`Critical / High / Medium / Low`) citing exact file paths and business impact.
    - If **AI product surface ≠ None**, read [references/ai-product-primer.md](./references/ai-product-primer.md) before proposing backend/security options.
+   - If **scale & reliability tier ≠ Local-only**, read [references/system-design-in-five-pages.md](./references/system-design-in-five-pages.md) before proposing caching, queues, rate limits, and DB scale options.
 3. **Evaluate & Propose Options With Pros & Cons (Mandatory Gate):**
    - For every relevant category in Section 2 of `backend-spec.md` (**Rendering/API Boundary**, **Auth/Sessions/Tokens**, **Authorization: Permission RBAC + ABAC/ReBAC/Row-Level Ownership**, **Database + 4-Layer Double-Entry Defense + Concurrency/Locking Primitives**, **Caching/Rate Limiting/Background Queues** including proportionality check for Redis vs. PostgreSQL/in-process LRU, and **§2.F LLM/RAG/Agent Backends** when AI surface ≠ None), present top 2–3 choices with **Pros, Cons, Why It Fits, and Upgrade Triggers**.
    - Address all **10 OWASP security pillars** in Section 3 of `backend-spec.md`.
@@ -146,6 +150,7 @@ Create or surgically update root `AGENTS.md` using the template in `harness-gove
 - Canonical `docs/` paths and pointer bullets per active pillar (≤5 bullets each, no spec paste)
 - **Verification before done**, **Multi-session workflow**, **Learned rules**, permissions table, short runtime-gates summary
 - Optional **AI product habits** pointer block (from `harness-governance.md`) when the product uses LLM/RAG/agents
+- Optional **Scale & resilience habits** pointer block (from `harness-governance.md`) when tier is Cloud growth or HA / spikes
 
 **Do not**
 
@@ -237,4 +242,4 @@ Before concluding any full or single-pillar run, verify:
 1. **Zero Conflicts:** Folder paths, stack choices, auth/UI flows, and shared tokens agree across all existing `docs/*.md` files.
 2. **100% Fidelity:** Every required section of each executed reference spec is complete—no generic placeholders, no skipped OWASP/HIG/concurrency rules.
 3. **Approval Honored:** Every locked decision in `docs/*.md` was explicitly approved by the user before writing.
-4. **Governance Synced:** Harness-style `AGENTS.md` (≤120 lines, map not manual), `docs/progress.md`, `CLAUDE.md`, active pillar `read-*` rules, `session-harness` rules, valid frontmatter, and only real `docs/*.md` paths. If AI surface ≠ None: **AI product habits** pointers present and depth lives in `docs/ARCHITECTURE.md` / `docs/BACKEND.md`, not in `AGENTS.md`.
+4. **Governance Synced:** Harness-style `AGENTS.md` (≤120 lines, map not manual), `docs/progress.md`, `CLAUDE.md`, active pillar `read-*` rules, `session-harness` rules, valid frontmatter, and only real `docs/*.md` paths. If AI surface ≠ None: **AI product habits** pointers present and depth lives in `docs/ARCHITECTURE.md` / `docs/BACKEND.md`, not in `AGENTS.md`. If scale tier is Cloud growth or HA / spikes: **Scale & resilience habits** pointers present; depth in `docs/*.md`, not primer paste.

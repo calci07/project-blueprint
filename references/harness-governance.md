@@ -10,6 +10,7 @@ Read this file **once at Stage 4** before writing or updating governance files i
 4. **Multi-session memory** — `docs/progress.md` is the handoff note between chats; update it when starting and ending substantive work.
 5. **Learned rules** — if the same mistake happens twice, encode it in lint/CI, `AGENTS.md`, or the right `docs/*.md` section; do not only explain in chat.
 6. **AI products (optional)** — if the app calls LLMs, RAG, or agents, add the short **AI product habits** block below to `AGENTS.md` and put depth in `docs/ARCHITECTURE.md` / `docs/BACKEND.md`. Never paste `references/ai-product-primer.md` into `AGENTS.md`.
+7. **Scale & resilience (optional)** — if deploy tier is Cloud growth or HA / traffic spikes, add the short **Scale & resilience habits** block below to `AGENTS.md` and put depth in `docs/ARCHITECTURE.md` / `docs/BACKEND.md`. Never paste `references/system-design-in-five-pages.md` into `AGENTS.md`.
 
 ---
 
@@ -123,6 +124,22 @@ Full design: `docs/ARCHITECTURE.md` (AI components, data flow). Security & evals
 - **Eval gate:** run the project’s eval set before shipping prompt/model/index changes; must beat last baseline.
 - **Tools:** few, well-described, least privilege; confirm before risky or costly actions.
 - **Log** cost, latency, and retrieval ids; redact secrets and sensitive PII from logs.
+```
+
+---
+
+## Scale & resilience habits (add to `AGENTS.md` only when tier is Cloud growth or HA / spikes)
+
+```markdown
+## Scale & resilience habits (pointer)
+
+Topology & evolution triggers: `docs/ARCHITECTURE.md` §Scale Horizon. Cache, queues, limits: `docs/BACKEND.md`.
+
+- **Size for peak**, not average; document back-of-envelope req/s before adding infra.
+- **Stateless app tier** before a second instance; sessions and uploads never on local container disk.
+- **Cache-aside** + TTL **jitter**; delete keys on write; do not cache balances/inventory without a staleness policy.
+- **Queues:** idempotent workers, backoff + jitter, DLQ; watch queue depth.
+- **Rate limits** on auth and expensive routes; **429** + `Retry-After`; shared counters when multi-instance.
 ```
 
 ---
@@ -271,4 +288,5 @@ Pillar rules (`.agents/rules/read-design.md`, etc.) stay unchanged — they poin
 - [ ] `CLAUDE.md` is thin pointer only
 - [ ] Active `read-*` pillar rules + `session-harness` rules in `.agents/rules/` and `.cursor/rules/`
 - [ ] If the product uses LLM/RAG/agents: **AI product habits** section present (pointers only; details in `docs/*.md`)
+- [ ] If tier is Cloud growth or HA / spikes: **Scale & resilience habits** section present (pointers only; details in `docs/*.md`)
 - [ ] All paths agree with the reconciliation table in `SKILL.md`

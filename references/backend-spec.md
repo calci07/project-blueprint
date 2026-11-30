@@ -27,6 +27,7 @@ This brief applies to **any project**—whether building a **new backend from sc
 - **Data Sensitivity & Compliance:** [e.g., Personal local data / PII & Payment records / HIPAA / SOC2 / Multi-tenant B2B isolation]
 - **Existing Stack / Constraints (if any):** [e.g., Node.js/Fastify + PostgreSQL + Drizzle / Python FastAPI / Go / Open to recommendations]
 - **Critical Operations Requiring Strict Integrity:** [e.g., Payments, inventory deduction, balance transfers, bookings, form submissions, report generation]
+- **Scale & reliability tier (if any):** [Local-only | Cloud growth | HA / traffic spikes] — if not Local-only, read `references/system-design-in-five-pages.md` before proposing caching, queues, rate limits, and DB scale options.
 - **AI / LLM surface (if any):** [None / Model API only / RAG / Agents with tools] — if not None, read `references/ai-product-primer.md` before proposing backend options.
 
 ---
@@ -90,10 +91,10 @@ Choose the right concurrency primitive per hot path—never use unprotected Read
 
 ### E. Caching, Rate Limiting & Background Queues (Redis vs. Alternatives)
 Evaluate whether **Redis** (RAM-backed datastore) is warranted now or deferred until a defined scale trigger:
-1. **Caching (The Cheat Sheet):** Cache expensive, read-heavy, slowly changing queries (Cache-Aside pattern) with explicit **TTL + randomized jitter** (to prevent cache stampedes) and a documented **invalidation strategy** (event-driven bust vs. short TTL). Never cache user-private data under shared keys.
-2. **Rate Limiting (The Bouncer with a Stopwatch):** Enforce per-IP, per-user, and per-route limits (Sliding Window or Token Bucket with TTL) to block brute-force logins, credential stuffing, OTP spam, and API scraping. Apply strictest thresholds to auth, password reset, and expensive compute/AI endpoints.
-3. **Background Queues (The Kitchen Ticket Line):** Offload slow or unreliable work (emails, PDF/export generation, media processing, webhooks, heavy reports) from the HTTP request cycle so the server replies immediately (`202 Accepted`) while isolated workers process jobs with **exponential backoff retries, idempotent handlers, timeouts, and a Dead-Letter Queue (DLQ)**.
-- *Proportionality Check:* For lightweight local/offline Docker apps, evaluate whether **PostgreSQL (`FOR UPDATE SKIP LOCKED` + unlogged/materialized views)** or **in-process bounded LRU cache** avoids running an extra Redis container until load requires it. State the pros/cons clearly.
+1. **Caching (The Cheat Sheet):** Cache expensive, read-heavy, slowly changing queries (Cache-Aside pattern) with explicit **TTL + randomized jitter** (to prevent cache stampedes) and a documented **invalidation strategy** (event-driven bust vs. short TTL). Never cache user-private data under shared keys. When tier ≠ Local-only, apply **page 2** of `references/system-design-in-five-pages.md`: good vs poor cache fits, write-through/write-back only when justified, **delete key on write**, stampede lock + jitter, hit rate, CDN for static assets.
+2. **Rate Limiting (The Bouncer with a Stopwatch):** Enforce per-IP, per-user, and per-route limits (Sliding Window or **Token Bucket** with TTL) to block brute-force logins, credential stuffing, OTP spam, and API scraping. Apply strictest thresholds to auth, password reset, and expensive compute/AI endpoints. Multi-instance deploys require a **shared counter store** (e.g. Redis); return **429** with `Retry-After` when over limit.
+3. **Background Queues (The Kitchen Ticket Line):** Offload slow or unreliable work (emails, PDF/export generation, media processing, webhooks, heavy reports) from the HTTP request cycle so the server replies immediately (`202 Accepted`) while isolated workers process jobs with **exponential backoff + jitter**, **idempotent handlers** (idempotency keys), timeouts, **at-least-once** semantics, queue-depth monitoring, and a **Dead-Letter Queue (DLQ)**.
+- *Proportionality Check:* For lightweight local/offline Docker apps, evaluate whether **PostgreSQL (`FOR UPDATE SKIP LOCKED` + unlogged/materialized views)** or **in-process bounded LRU cache** avoids running an extra Redis container until load requires it. State the pros/cons clearly. For HA / spikes tier, include **page 5** notes: queues, idempotency, DLQ, token-bucket 429, circuit breaker, load shedding.
 
 ### F. LLM, RAG & Agent Backends (evaluate only when AI surface ≠ None)
 
